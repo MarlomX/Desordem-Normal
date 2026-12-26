@@ -11,7 +11,7 @@
  *   num ator (`registerConditionEffects`).
  * A lógica (cópia, ids, grupos da lista) está em rolls/effects.js e sheets/context.js.
  */
-import { SYSTEM_ID, PERICIAS } from '../config.js';
+import { SYSTEM_ID, PERICIAS, skillNameKey } from '../config.js';
 import {
   CONDITION_ITEM_TYPE,
   addEffect,
@@ -38,7 +38,7 @@ const PARTIALS = {
 };
 
 /** Nome traduzido de uma perícia (para os resumos). */
-const skillLabel = (key) => (PERICIAS[key] ? t(`DESORDEM.Pericias.${key}`) : key);
+const skillLabel = (key) => (PERICIAS[key] ? t(skillNameKey(key)) : key);
 
 /** Resumo legível de um efeito do catálogo da aba Condição. */
 export const describeConditionEntry = (entry) =>

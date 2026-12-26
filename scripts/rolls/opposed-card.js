@@ -26,7 +26,7 @@
  * Dano = {valor, naoLetal, estado: 'pendente' | 'aplicado', por: id do usuário que aplicou,
  *   guardiao?: {actorUuid, nome, habilidade}} (guardiao = quem assumiu o ataque e leva o dano).
  */
-import { PERICIAS, APTIDOES, OFICIOS } from '../config.js';
+import { scenarioSkills, scenarioAptitudes, scenarioCrafts, scenarioHasCrafts } from '../config.js';
 import { extraKey } from './extras.js';
 import { computeDamage } from './damage.js';
 import { weaponReady, weaponSkill } from './equipment.js';
@@ -325,14 +325,16 @@ export function canCancel(state) {
  * @returns {{key: string, label: string}[]}
  */
 export function opposedSkillChoices(system, labels) {
-  const list = Object.keys(PERICIAS).map((key) => ({ key, label: labels.skill(key) }));
+  const list = Object.keys(scenarioSkills()).map((key) => ({ key, label: labels.skill(key) }));
   if (system?.aptidoes) {
-    list.push(...APTIDOES.map((key) => ({ key, label: labels.aptitude(key) })));
+    list.push(...scenarioAptitudes().map((key) => ({ key, label: labels.aptitude(key) })));
   }
-  if (system?.oficios) list.push(...OFICIOS.map((key) => ({ key, label: labels.craft(key) })));
+  if (system?.oficios) {
+    list.push(...scenarioCrafts().map((key) => ({ key, label: labels.craft(key) })));
+  }
   const groups = [
     ['aptidao', system?.aptidoesExtras],
-    ['oficio', system?.oficiosExtras],
+    ['oficio', scenarioHasCrafts() ? system?.oficiosExtras : []],
     ['pericia', system?.periciasExtras],
   ];
   for (const [group, extras] of groups) {

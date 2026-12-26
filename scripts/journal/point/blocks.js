@@ -1,3 +1,4 @@
+import { skillNameKey } from '../../config.js';
 /**
  * Ponto de interesse: nome e número da página, perícias e rótulos dos blocos e a edição do
  * quadro (blocos e linhas).
@@ -98,11 +99,15 @@ export function skillOptionGroups({ skills, aptitudes, crafts }, t) {
       label: skillKeyLabel(`${base}:${name}`, t),
     })),
   ];
-  return [
+  const groups = [
     { label: t('DESORDEM.Ficha.Pericias'), options: common },
     { label: t('DESORDEM.Ponto.Aptidao'), options: area('aptidao', aptitudes) },
-    { label: t('DESORDEM.Ponto.Oficio'), options: area('oficio', crafts) },
   ];
+  // Cenário sem Ofício (Moderno): o grupo não é oferecido
+  if (crafts.length) {
+    groups.push({ label: t('DESORDEM.Ponto.Oficio'), options: area('oficio', crafts) });
+  }
+  return groups;
 }
 
 /**
@@ -121,7 +126,8 @@ export function skillKeyLabel(key, t) {
     const areaName = t(areaKey);
     return `${name} (${areaName === areaKey ? area : areaName})`;
   }
-  const skillKey = `DESORDEM.Pericias.${base}`;
+  // No cenário Moderno, uma perícia antiga aparece (e é reconhecida) com o nome da equivalente
+  const skillKey = skillNameKey(base);
   const label = t(skillKey);
   return label === skillKey ? String(key ?? '') : label;
 }
@@ -135,7 +141,8 @@ export function skillKeyLabel(key, t) {
 export function blockLabel(block, t) {
   const rotulo = clean(block?.rotulo);
   if (rotulo) return rotulo;
-  const names = (block?.pericias ?? []).map((key) => skillKeyLabel(key, t));
+  // Sem repetir: «Persuasão» e «Carisma» no mesmo bloco viram um nome só no Moderno
+  const names = [...new Set((block?.pericias ?? []).map((key) => skillKeyLabel(key, t)))];
   if (!names.length) return t('DESORDEM.Ponto.SemPericia');
   if (names.length === 1) return names[0];
   return t('DESORDEM.Ponto.Ou', {

@@ -1,6 +1,6 @@
 // Folha dos itens (arma, armadura, item, habilidade e efeito): campos de cada tipo e o editor da
 // lista de efeitos das habilidades e equipamentos.
-import { SYSTEM_ID, PERICIAS } from '../config.js';
+import { SYSTEM_ID, skillChoices, hiddenSkill } from '../config.js';
 import {
   ARMOR_KINDS,
   GRIPS,
@@ -27,6 +27,7 @@ import {
   setEffectParam,
   templateEffects,
   toggleEffectSkill,
+  savedSkills,
 } from '../rolls/ability-effects-editor.js';
 import { actorEffects } from '../rolls/ability-effects-actor.js';
 
@@ -67,9 +68,14 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     const context = await super._prepareContext(options);
     const item = this.document;
     const t = (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key));
-    const skills = Object.keys(PERICIAS)
-      .map((key) => ({ key, label: t(`DESORDEM.Pericias.${key}`) }))
-      .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+    // Perícias do cenário, mais as já salvas no item (penalidade e efeitos) que ele não tem
+    const effects = this.#effects();
+    const skills = skillChoices(
+      [...(item.system.penalidadePericias ?? []), ...savedSkills(effects)],
+      t,
+    );
+    // Perícia da arma: rola a própria perícia salva, então não há equivalência
+    const weaponSkills = skillChoices([item.system.pericia ?? ''], t, { equivalence: false });
 
     return {
       ...context,
@@ -106,10 +112,13 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
       ),
       penaltySkills:
         item.type === 'armadura'
-          ? skills.map((skill) => ({
-              ...skill,
-              checked: (item.system.penalidadePericias ?? []).includes(skill.key),
-            }))
+          ? skills
+              .map((skill) => ({
+                ...skill,
+                checked: (item.system.penalidadePericias ?? []).includes(skill.key),
+              }))
+              // De outro cenário, só as marcadas (uma salva num efeito não vira caixa aqui)
+              .filter((skill) => skill.checked || !hiddenSkill(skill.key))
           : [],
       kindChoices: buildChoices(WEAPON_KINDS, item.system.tipo, (kind) =>
         t(`DESORDEM.Item.Tipo.${kind}`),
@@ -128,7 +137,7 @@ export default class ItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
           label: t('DESORDEM.Item.PericiaPadrao'),
           selected: item.system.pericia === '',
         },
-        ...skills.map(({ key, label }) => ({
+        ...weaponSkills.map(({ key, label }) => ({
           value: key,
           label,
           selected: item.system.pericia === key,

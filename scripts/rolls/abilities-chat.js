@@ -3,7 +3,7 @@
  * o próximo teste e reinício de cena. Os botões de análise e de repetir dado aparecem nos cartões
  * de teste, só para quem pode usá-los.
  */
-import { SYSTEM_ID, ATRIBUTOS } from '../config.js';
+import { SYSTEM_ID, ATRIBUTOS, scenarioSkillKey } from '../config.js';
 import { render, postMessage, rebuildTest, rollTest, skillTestOptions } from './chat.js';
 import { startGroupDice } from './bonus-dice-chat.js';
 import { abilityNote, markCompanionHurt, skillName } from './ability-notes.js';
@@ -228,7 +228,7 @@ export async function gainAnalysisMarkers(actor, itemId = null, effectId = null)
  */
 export function rollDodge(actor, options = {}, skill = null, name = '') {
   const dodge = firstEffect(actor, 'defesaLivre');
-  const key = skill || dodge?.params.pericia || 'acrobacia';
+  const key = skill || scenarioSkillKey(dodge?.params.pericia || 'acrobacia');
   const title = name || dodge?.itemName || t('DESORDEM.Habilidade.EsquivaTitulo');
   return rollTest({
     ...skillTestOptions(actor, key, undefined, {

@@ -13,7 +13,7 @@
  * (inclusive o ator de um token não vinculado). Se o efeito sumir (removido na ficha, ou um passo
  * condicional que deixou de valer), ela fecha.
  */
-import { SYSTEM_ID, PERICIAS } from '../config.js';
+import { SYSTEM_ID, skillChoices } from '../config.js';
 import {
   DURATIONS,
   findEffectIndex,
@@ -30,6 +30,7 @@ import {
   removeEffect as removeEntry,
   setEffectParam,
   toggleEffectSkill,
+  savedSkills,
 } from '../rolls/ability-effects-editor.js';
 import { buildChoices } from './context.js';
 import { effectText } from '../rolls/condition-tables.js';
@@ -124,9 +125,8 @@ export default class ConditionEffectApp extends HandlebarsApplicationMixin(Appli
       globalThis.setTimeout(() => this.close(), 0);
       return { ...context, missing: true };
     }
-    const skills = Object.keys(PERICIAS)
-      .map((key) => ({ key, label: t(`DESORDEM.Pericias.${key}`) }))
-      .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+    // Perícias do cenário, mais as já salvas nos efeitos que ele não tem
+    const skills = skillChoices(savedSkills(effect.efeitos), t);
     const entries = effect.efeitos;
     const types = allowedEffectTypes(ITEM_TYPE);
     return {

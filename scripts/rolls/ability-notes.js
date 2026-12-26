@@ -4,7 +4,7 @@
  * importava as habilidades e as habilidades importavam o teste (import circular).
  * `abilities-chat.js` reexporta tudo.
  */
-import { SYSTEM_ID, PERICIAS, APTIDOES } from '../config.js';
+import { SYSTEM_ID, PERICIAS, APTIDOES, skillNameKey } from '../config.js';
 import { describeEffect } from './ability-effects-editor.js';
 import { firstEffect } from './ability-effects-actor.js';
 import { render, postMessage } from './chat-post.js';
@@ -14,7 +14,7 @@ const TEMPLATE_HABILIDADE = `systems/${SYSTEM_ID}/templates/chat/habilidade.hbs`
 
 /** Nome de uma perícia ou de uma área de Aptidão (resumos dos efeitos). */
 export function skillName(key) {
-  if (PERICIAS[key]) return t(`DESORDEM.Pericias.${key}`);
+  if (PERICIAS[key]) return t(skillNameKey(key));
   if (APTIDOES.includes(key)) {
     return `${t('DESORDEM.Ficha.Aptidoes')}: ${t(`DESORDEM.Aptidoes.${key}`)}`;
   }

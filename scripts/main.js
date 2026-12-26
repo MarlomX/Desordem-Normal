@@ -72,6 +72,7 @@ import {
   renderRelationCard,
   registerRelationSocket,
 } from './rolls/relation-chat.js';
+import { registerScenario } from './shared/scenario-setting.js';
 import { registerItemUseSocket, renderItemUseCard, useItem } from './rolls/item-use-chat.js';
 
 Hooks.once('init', () => {
@@ -93,6 +94,8 @@ Hooks.once('init', () => {
       new Handlebars.SafeString(dieFaceHelper(sides, value, size, step)),
   );
 
+  // Cenário do mundo (Moderno ou Idade das Trevas): quais perícias aparecem
+  registerScenario();
   CONFIG.DESORDEM = { ATRIBUTOS, PERICIAS, APTIDOES, OFICIOS };
   CONFIG.Actor.dataModels.personagem = PersonagemModel;
   // Criatura: o primeiro tipo de ameaça (modelo comum em data/ameaca.js)

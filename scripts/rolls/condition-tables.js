@@ -13,6 +13,7 @@
  * - duração `permanente` (a contusão: `cena`);
  * - os efeitos do catálogo montados da tabela (`tableEffectEntries`).
  */
+import { scenarioId } from '../config.js';
 import { LESIONS } from './injury.js';
 import { TRAUMAS } from './emotional.js';
 import { DISASTERS } from './critical-failure.js';
@@ -185,6 +186,15 @@ export function hasContusion(effects) {
   return normalizeSheetEffects(effects).some((effect) => effect.chave === CONTUSION_KEY);
 }
 
+/** Lesões e traumas cujo texto cita uma perícia que muda de nome no Moderno. */
+const MODERN_TEXTS = new Set(['cicatrizAssustadora', 'retracaoDefensiva']);
+
+/** Chave de idioma da descrição de uma lesão, trauma ou condição, já pelo cenário. */
+export function tableDescriptionKey(base, key) {
+  const modern = scenarioId() === 'moderno' && MODERN_TEXTS.has(key);
+  return `${base}.${key}.Descricao${modern ? 'Moderno' : ''}`;
+}
+
 /**
  * Nome e descrição para mostrar: os do efeito ou, vazios, os traduzidos pela chave (lesões e
  * traumas das tabelas e as cópias dos efeitos prontos do compêndio).
@@ -198,7 +208,7 @@ export function effectText(effect, t) {
   if (!found) return { nome: effect?.nome ?? '', descricao: effect?.descricao ?? '', kind: '' };
   return {
     nome: effect.nome || t(`${found.base}.${found.entry.key}.Nome`),
-    descricao: effect.descricao || t(`${found.base}.${found.entry.key}.Descricao`),
+    descricao: effect.descricao || t(tableDescriptionKey(found.base, found.entry.key)),
     // Etiqueta de origem só para as lesões e os traumas (as condições são «Efeito»)
     kind: TABLE_KINDS[found.kind] ? found.kind : '',
   };

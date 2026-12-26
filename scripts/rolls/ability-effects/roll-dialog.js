@@ -3,6 +3,7 @@
  * e o companheiro animal.
  * Parte de `ability-effects.js` (v0.28.7). Lógica pura, sem Foundry.
  */
+import { skillMatches } from '../../config.js';
 import { normalizeCost } from './catalog.js';
 import { effectsOfType } from './legacy.js';
 
@@ -147,7 +148,8 @@ export function dialogDiceOptions(
     // O dado de uma arma só chega aqui no ataque com ela (`collectEffects`): vale sempre, sem os
     // filtros de perícia e de tipo de teste (o editor nem os mostra na arma)
     const fromWeapon = entry.itemType === 'arma';
-    if (!fromWeapon && pericias.length && !pericias.includes(skillKey)) continue;
+    if (!fromWeapon && pericias.length && !pericias.some((key) => skillMatches(key, skillKey)))
+      continue;
     if (!fromWeapon && teste !== 'qualquer' && teste !== testKind) continue;
     seen.add(entry.id);
     options.push({

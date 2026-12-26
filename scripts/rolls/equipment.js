@@ -2,6 +2,7 @@
  * Equipamentos: armas, armaduras (pontos de armadura) e itens. Lógica pura, sem dependência do
  * Foundry. Os dados vêm dos Items do ator (`item.system`).
  */
+import { scenarioSkillKey } from '../config.js';
 
 /** Cada ponto de armadura gasto reduz o dano físico sofrido em tanto. */
 export const ARMOR_REDUCTION = 10;
@@ -107,7 +108,8 @@ export function armorSkillPenalties(items) {
     const inUse = isShield(system) ? system.empunhada : system.vestida;
     const steps = Math.max(0, Math.trunc(Number(system.penalidadePassos) || 0));
     if (!inUse || !steps) continue;
-    for (const skill of system.penalidadePericias ?? []) {
+    // Cada perícia do cenário uma vez só (Persuasão e Carisma no mesmo item contam como uma)
+    for (const skill of new Set((system.penalidadePericias ?? []).map(scenarioSkillKey))) {
       penalties[skill] ??= { steps: 0, sources: [] };
       penalties[skill].steps += steps;
       penalties[skill].sources.push(item.name);

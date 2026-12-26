@@ -3,7 +3,7 @@
  * Teste oposto: rolar cada lado, cancelar, repetir, o dano e os botões do cartão do chat.
  * Parte de `opposed-chat.js` (v0.28.8).
  */
-import { SYSTEM_ID } from '../../config.js';
+import { SYSTEM_ID, scenarioSkillKey } from '../../config.js';
 import { postMessage, rollTest, skillTestOptions } from '../../rolls/chat.js';
 import { askRollChoices } from '../../rolls/roll-dialog-chat.js';
 import { resolveWithValues } from '../../rolls/abilities.js';
@@ -66,7 +66,7 @@ async function rollSide(message, side, event, { dodge = false } = {}) {
     return;
   }
   const choice = dodgeEffect
-    ? { skill: dodgeEffect.params.pericia || 'acrobacia', arma: null }
+    ? { skill: scenarioSkillKey(dodgeEffect.params.pericia || 'acrobacia'), arma: null }
     : await pickChoice(state, side, actor);
   if (!choice) return;
   const { skill, arma } = choice;

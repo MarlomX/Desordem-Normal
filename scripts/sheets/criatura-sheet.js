@@ -6,7 +6,7 @@
  * Reaproveita da ficha de personagem os construtores de linhas (`context.js`), a janela pré-teste
  * e o ataque com arma. Não há PD, pavor, relações, lesões nem traumas.
  */
-import { SYSTEM_ID, ATRIBUTOS, PERICIAS } from '../config.js';
+import { SYSTEM_ID, ATRIBUTOS, PERICIAS, skillNameKey, scenarioSkills } from '../config.js';
 import { rollSkill, rollExtraSkill, testDicePreview } from '../rolls/chat.js';
 import { attackWithWeapon } from '../rolls/equipment-chat.js';
 import { useAbilityEffect } from '../rolls/abilities-chat.js';
@@ -152,7 +152,7 @@ export default class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheet
       attributeDice: system.atributos,
       attrStepOf,
     };
-    const skills = buildSkillRows(system.pericias, PERICIAS, {
+    const skills = buildSkillRows(system.pericias, scenarioSkills(), {
       ...attrFieldOptions,
       skillLabel: (key) => t(`DESORDEM.Pericias.${key}`),
       skillStep,
@@ -225,7 +225,7 @@ export default class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheet
         openIds: CriaturaSheet.#openAbilities.get(actor.id) ?? [],
         editable: this.isEditable,
         t: (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key)),
-        skill: (key) => (PERICIAS[key] ? t(`DESORDEM.Pericias.${key}`) : key),
+        skill: (key) => (PERICIAS[key] ? t(skillNameKey(key)) : key),
         // O companheiro animal está ferido nesta cena (caixa marcada na habilidade)
         hurtCompanion: Boolean(system.cena?.animalFerido),
       }),

@@ -18,6 +18,7 @@ import {
   repeatState,
   resolveState,
 } from '../scripts/rolls/opposed-card.js';
+import { setScenario } from '../scripts/config.js';
 
 const A = { actorUuid: 'Actor.a', nome: 'Ana', skill: 'atletismo', skillLabel: 'Atletismo' };
 const B = { actorUuid: 'Actor.b', nome: 'Bruxa', skill: '', skillLabel: '' };
@@ -125,6 +126,8 @@ test('canCancel só enquanto o cartão está aberto', () => {
 });
 
 test('opposedSkillChoices usa os grupos que a ficha tem (personagem ou criatura)', () => {
+  // Lista da Idade das Trevas (Folclore, Ofício); o Moderno é testado em scenario.test.js
+  setScenario('trevas');
   const labels = {
     skill: (k) => k,
     aptitude: (k) => `Apt: ${k}`,

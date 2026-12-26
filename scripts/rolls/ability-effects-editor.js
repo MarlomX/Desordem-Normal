@@ -6,6 +6,7 @@
  * Os ids de efeitos novos vêm de quem chama (no Foundry, `foundry.utils.randomID`), para que estas
  * funções continuem previsíveis nos testes.
  */
+import { scenarioSkillKey, hiddenSkill } from '../config.js';
 import {
   COST_KINDS,
   TRIGGERS,
@@ -407,6 +408,13 @@ function costText(cost, t) {
 
 // ---------- Modelo de exibição ----------
 
+/** Perícias citadas pelos efeitos (campos de uma perícia e listas), sem vazios. */
+export function savedSkills(effects) {
+  return effects
+    .flatMap(({ params }) => [params?.pericia, ...(params?.pericias ?? [])])
+    .filter(Boolean);
+}
+
 /**
  * Linhas do editor, prontas para o template: tipo, resumo, aviso de «sem uso automático» e, na
  * linha aberta, os campos com o controle certo de cada um.
@@ -423,7 +431,11 @@ export function editorRows(
   effects,
   { t, skills, openId, creature = false, itemType = 'habilidade' },
 ) {
-  const skillLabel = (key) => skills.find((s) => s.key === key)?.label ?? key;
+  // O resumo usa o nome do cenário (Persuasão -> «Carisma» no Moderno)
+  const skillLabel = (key) =>
+    skills.find((s) => s.key === scenarioSkillKey(key))?.label ??
+    skills.find((s) => s.key === key)?.label ??
+    key;
   return effects.map((effect, index) => ({
     index,
     id: effect.id,
@@ -451,6 +463,9 @@ function effectFields(effect, index, { t, skills, creature = false, itemType = '
   );
   return entries.map(([key, field]) => {
     const value = effect.params[key];
+    // Perícias de outro cenário entram só no campo que as tem salvas
+    const own = [value].flat();
+    const offered = skills.filter((skill) => own.includes(skill.key) || !hiddenSkill(skill.key));
     const base = {
       index,
       key,
@@ -471,11 +486,11 @@ function effectFields(effect, index, { t, skills, creature = false, itemType = '
           ),
         };
       case 'skill':
-        return { ...base, choices: skills.map((s) => option(s.key, s.label, value)) };
+        return { ...base, choices: offered.map((s) => option(s.key, s.label, value)) };
       case 'skills':
         return {
           ...base,
-          skills: skills.map((s) => ({ ...s, checked: value.includes(s.key) })),
+          skills: offered.map((s) => ({ ...s, checked: value.includes(s.key) })),
         };
       case 'cost':
         return {

@@ -30,7 +30,7 @@
  * v0.28.8: as janelas de escolha (para quem revelar, que ator recebe um item) e a lista de
  * jogadores ficam em `point-dialogs.js`; aqui fica o que usa o estado da folha.
  */
-import { SYSTEM_ID, PERICIAS, APTIDOES, OFICIOS } from '../config.js';
+import { SYSTEM_ID, scenarioSkills, scenarioAptitudes, scenarioCrafts } from '../config.js';
 import {
   LINK_TYPES,
   POINT_TYPE,
@@ -331,7 +331,11 @@ export default class PontoInteresseSheet extends JournalEntryPageHandlebarsSheet
     const system = this.document.system;
     const fields = system.schema.fields;
     const groups = skillOptionGroups(
-      { skills: Object.keys(PERICIAS), aptitudes: APTIDOES, crafts: OFICIOS },
+      {
+        skills: Object.keys(scenarioSkills()),
+        aptitudes: scenarioAptitudes(),
+        crafts: scenarioCrafts(),
+      },
       t,
     );
     const blocks = buildEditBlocks(normalizeBlocks(this.document._source.system?.blocos), {

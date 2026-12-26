@@ -11,11 +11,22 @@
       "mente": "Mente",
       "emocao": "Emoção"
     },
+    "Cenario": {
+      "Nome": "Cenário",
+      "Dica": "Quais perícias as fichas mostram. Trocar não apaga nem converte nada: os dados do outro cenário ficam guardados.",
+      "Opcoes": {
+        "moderno": "Moderno",
+        "trevas": "Idade das Trevas"
+      },
+      "ValeComo": "{pericia} (vale como {outra})",
+      "OutroCenario": "{pericia} (outro cenário)"
+    },
     "Pericias": {
       "acrobacia": "Acrobacia",
       "animais": "Animais",
       "atletismo": "Atletismo",
       "bruxaria": "Bruxaria",
+      "carisma": "Carisma",
       "crime": "Crime",
       "disciplina": "Disciplina",
       "enganacao": "Enganação",
@@ -24,11 +35,14 @@
       "intuicao": "Intuição",
       "inspecionar": "Inspecionar",
       "luta": "Luta",
+      "maquinas": "Máquinas",
       "medicina": "Medicina",
+      "ocultismo": "Ocultismo",
       "percepcao": "Percepção",
       "persuasao": "Persuasão",
       "pontaria": "Pontaria",
       "sobrevivencia": "Sobrevivência",
+      "tecnologia": "Tecnologia",
       "vigor": "Vigor"
     },
     "Teste": {
@@ -307,11 +321,16 @@
     },
     "Aptidoes": {
       "artes": "Artes",
+      "atualidades": "Atualidades",
+      "burocracia": "Burocracia",
       "erudicao": "Erudição",
+      "exatas": "Exatas",
       "folclore": "Folclore",
       "guerra": "Guerra",
+      "humanas": "Humanas",
       "nobreza": "Nobreza",
-      "religiao": "Religião"
+      "religiao": "Religião",
+      "tatica": "Tática"
     },
     "Oficios": {
       "alquimia": "Alquimia",
@@ -482,7 +501,8 @@
       },
       "cicatrizAssustadora": {
         "Nome": "Cicatriz Assustadora",
-        "Descricao": "Uma marca que afasta as pessoas: −2 em Persuasão e +1 em Intimidar."
+        "Descricao": "Uma marca que afasta as pessoas: −2 em Persuasão e +1 em Intimidar.",
+        "DescricaoModerno": "Uma marca que afasta as pessoas: −2 em Carisma e +1 em Intimidar."
       },
       "contusao": {
         "Nome": "Contusão",
@@ -532,7 +552,8 @@
       },
       "retracaoDefensiva": {
         "Nome": "Retração Defensiva",
-        "Descricao": "O personagem se fecha e evita contato social: −2 em Persuasão e em Intuição. Dura até ser curado."
+        "Descricao": "O personagem se fecha e evita contato social: −2 em Persuasão e em Intuição. Dura até ser curado.",
+        "DescricaoModerno": "O personagem se fecha e evita contato social: −2 em Carisma e em Intuição. Dura até ser curado."
       },
       "panico": {
         "Nome": "Pânico",

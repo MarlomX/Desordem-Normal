@@ -1,3 +1,4 @@
+import { tableDescriptionKey } from './condition-tables.js';
 /**
  * Transforma o resultado de resolveTest em dados prontos para o template do chat.
  * Função pura (sem Foundry). A tradução dos textos acontece no template, via chaves de idioma.
@@ -183,7 +184,7 @@ export function buildTableResultContext({
     titleKey: `DESORDEM.Tabela.Titulo.${kind}`,
     rollsLabelKey: `DESORDEM.${text.label}.RolagensTabela`,
     nameKey: `DESORDEM.${text.entries}.${entry.key}.Nome`,
-    descriptionKey: `DESORDEM.${text.entries}.${entry.key}.Descricao`,
+    descriptionKey: tableDescriptionKey(`DESORDEM.${text.entries}`, entry.key),
     rolls,
     hasRolls: rolls.length > 0,
     testNumber,

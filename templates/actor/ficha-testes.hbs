@@ -121,6 +121,7 @@
   </div>
   {{#if editable}}<button type="button" class="desordem-extra__adicionar" data-action="addExtra" data-group="aptidao" {{#unless canAddAptitude}}disabled title="{{localize "DESORDEM.Ficha.LimiteExtras" max=maxExtras}}"{{/unless}}><i class="fa-solid fa-plus" aria-hidden="true"></i> {{localize "DESORDEM.Ficha.AdicionarAptidao"}}</button>{{/if}}
 </section>
+{{#if hasCrafts}}
 <section class="desordem-ficha__secao">
   <h3><i class="fa-solid fa-hammer" aria-hidden="true"></i> {{localize "DESORDEM.Ficha.Oficios"}}</h3>
   <div class="desordem-ficha__pericias">
@@ -171,4 +172,5 @@
   </div>
   {{#if editable}}<button type="button" class="desordem-extra__adicionar" data-action="addExtra" data-group="oficio" {{#unless canAddCraft}}disabled title="{{localize "DESORDEM.Ficha.LimiteExtras" max=maxExtras}}"{{/unless}}><i class="fa-solid fa-plus" aria-hidden="true"></i> {{localize "DESORDEM.Ficha.AdicionarOficio"}}</button>{{/if}}
 </section>
+{{/if}}
 </section>

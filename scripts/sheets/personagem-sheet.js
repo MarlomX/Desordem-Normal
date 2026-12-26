@@ -1,6 +1,14 @@
 // Ficha do personagem (ApplicationV2): abas, rolagens pelos botões, equipamento, condição, efeitos
 // e as partes leves (#LIGHT_PARTS) que redesenham sem montar a ficha inteira.
-import { SYSTEM_ID, ATRIBUTOS, PERICIAS, APTIDOES, OFICIOS } from '../config.js';
+import {
+  SYSTEM_ID,
+  ATRIBUTOS,
+  scenarioSkillKey,
+  scenarioSkills,
+  scenarioAptitudes,
+  scenarioCrafts,
+  scenarioHasCrafts,
+} from '../config.js';
 import { rollSkill, rollAptitude, rollCraft } from '../rolls/chat.js';
 import { rollInjuryTest } from '../rolls/health.js';
 import { injuryDT, injuryTestOptions } from '../rolls/injury.js';
@@ -313,7 +321,7 @@ export default class PersonagemSheet extends HandlebarsApplicationMixin(ActorShe
       ),
       skillStep,
       // A Medicina ganha o botão de primeiros socorros
-      skills: buildSkillRows(system.pericias, PERICIAS, {
+      skills: buildSkillRows(system.pericias, scenarioSkills(), {
         ...attrFieldOptions,
         skillLabel: (key) => t(`DESORDEM.Pericias.${key}`),
         skillStep,
@@ -327,11 +335,21 @@ export default class PersonagemSheet extends HandlebarsApplicationMixin(ActorShe
           }),
       }).map((row) => ({ ...row, firstAid: row.key === 'medicina' })),
       aptitudes: addRowAttributes(
-        buildAreaRows(system.aptidoes, APTIDOES, (key) => t(`DESORDEM.Aptidoes.${key}`), skillStep),
+        buildAreaRows(
+          system.aptidoes,
+          scenarioAptitudes(),
+          (key) => t(`DESORDEM.Aptidoes.${key}`),
+          skillStep,
+        ),
         { ...attrFieldOptions, chosenOf: (row) => system.atributosPericias[row.key] },
       ),
       crafts: addRowAttributes(
-        buildAreaRows(system.oficios, OFICIOS, (key) => t(`DESORDEM.Oficios.${key}`), skillStep),
+        buildAreaRows(
+          system.oficios,
+          scenarioCrafts(),
+          (key) => t(`DESORDEM.Oficios.${key}`),
+          skillStep,
+        ),
         { ...attrFieldOptions, chosenOf: (row) => system.atributosPericias[row.key] },
       ),
       aptitudeExtras: addRowAttributes(
@@ -348,6 +366,8 @@ export default class PersonagemSheet extends HandlebarsApplicationMixin(ActorShe
         }),
         { ...attrFieldOptions, chosenOf: (row) => row.atributo },
       ),
+      // O cenário Moderno não tem Ofício: a seção inteira some (os dados continuam na ficha)
+      hasCrafts: scenarioHasCrafts(),
       canAddAptitude: canAddExtra(system.aptidoesExtras),
       canAddCraft: canAddExtra(system.oficiosExtras),
       maxExtras: MAX_EXTRAS,
@@ -863,7 +883,7 @@ export default class PersonagemSheet extends HandlebarsApplicationMixin(ActorShe
         );
         return;
       }
-      const skillKey = entry.params.pericia || 'acrobacia';
+      const skillKey = scenarioSkillKey(entry.params.pericia || 'acrobacia');
       await this.#rollWithChoices(
         event,
         { skillKey, showDt: false, testKind: 'defesa' },

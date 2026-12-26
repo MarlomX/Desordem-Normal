@@ -11,11 +11,22 @@
       "mente": "Mind",
       "emocao": "Emotion"
     },
+    "Cenario": {
+      "Nome": "Setting",
+      "Dica": "Which skills the sheets show. Switching deletes and converts nothing: the dice of the other setting stay stored.",
+      "Opcoes": {
+        "moderno": "Modern",
+        "trevas": "Dark Ages"
+      },
+      "ValeComo": "{pericia} (counts as {outra})",
+      "OutroCenario": "{pericia} (other setting)"
+    },
     "Pericias": {
       "acrobacia": "Acrobatics",
       "animais": "Animals",
       "atletismo": "Athletics",
       "bruxaria": "Witchcraft",
+      "carisma": "Charisma",
       "crime": "Crime",
       "disciplina": "Discipline",
       "enganacao": "Deception",
@@ -24,11 +35,14 @@
       "intuicao": "Intuition",
       "inspecionar": "Inspect",
       "luta": "Fighting",
+      "maquinas": "Machines",
       "medicina": "Medicine",
+      "ocultismo": "Occultism",
       "percepcao": "Perception",
       "persuasao": "Persuasion",
       "pontaria": "Marksmanship",
       "sobrevivencia": "Survival",
+      "tecnologia": "Technology",
       "vigor": "Vigor"
     },
     "Teste": {
@@ -307,11 +321,16 @@
     },
     "Aptidoes": {
       "artes": "Arts",
+      "atualidades": "Current Affairs",
+      "burocracia": "Bureaucracy",
       "erudicao": "Scholarship",
+      "exatas": "Exact Sciences",
       "folclore": "Folklore",
       "guerra": "War",
+      "humanas": "Humanities",
       "nobreza": "Nobility",
-      "religiao": "Religion"
+      "religiao": "Religion",
+      "tatica": "Tactics"
     },
     "Oficios": {
       "alquimia": "Alchemy",
@@ -482,7 +501,8 @@
       },
       "cicatrizAssustadora": {
         "Nome": "Frightening Scar",
-        "Descricao": "A mark that keeps people away: −2 to Persuasion and +1 to Intimidation."
+        "Descricao": "A mark that keeps people away: −2 to Persuasion and +1 to Intimidation.",
+        "DescricaoModerno": "A mark that keeps people away: −2 to Charisma and +1 to Intimidation."
       },
       "contusao": {
         "Nome": "Bruise",
@@ -532,7 +552,8 @@
       },
       "retracaoDefensiva": {
         "Nome": "Defensive Withdrawal",
-        "Descricao": "The character shuts down and avoids social contact: −2 to Persuasion and Intuition. Lasts until cured."
+        "Descricao": "The character shuts down and avoids social contact: −2 to Persuasion and Intuition. Lasts until cured.",
+        "DescricaoModerno": "The character shuts down and avoids social contact: −2 to Charisma and Intuition. Lasts until cured."
       },
       "panico": {
         "Nome": "Panic",

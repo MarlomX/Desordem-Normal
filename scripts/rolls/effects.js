@@ -22,7 +22,7 @@
  * `effectView` e os campos `atributo`/`passos` de `updateEffect`) continuam para quem lê um efeito
  * simples (testes, macros), mas a ficha não as usa mais.
  */
-import { ATRIBUTOS } from '../config.js';
+import { ATRIBUTOS, skillMatches } from '../config.js';
 import { itemEffectTypes, normalizeEffect, normalizeEffects } from './ability-effects.js';
 
 /** Limite de passos de um efeito (para cima ou para baixo). */
@@ -372,7 +372,7 @@ export function conditionStepMods(effects, { attrKey, skillKey = '', testKind = 
       if (params.atributo === attrKey || params.atributo === ALL_ATTRIBUTES) {
         mods.push({ target: 'attribute', steps: params.passos });
       }
-    } else if (params.alvo === 'pericias' || (skillKey && params.pericia === skillKey)) {
+    } else if (params.alvo === 'pericias' || skillMatches(params.pericia, skillKey)) {
       mods.push({ target: 'skill', steps: params.passos });
     }
   }
@@ -435,7 +435,7 @@ export function conditionModifier(effects, { attrKey = '', skillKey = '' } = {})
     const applies =
       params.sobre === 'atributo'
         ? params.atributo === ALL_ATTRIBUTES || (attrKey && params.atributo === attrKey)
-        : Boolean(skillKey) && params.pericia === skillKey;
+        : skillMatches(params.pericia, skillKey);
     return applies ? sum + params.mod : sum;
   }, 0);
 }

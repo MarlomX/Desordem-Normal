@@ -2,6 +2,7 @@
  * Quadro do ponto de interesse: o que o mestre e cada jogador veem e as revelações.
  * Parte de `point.js` (v0.28.7). Lógica pura, sem Foundry.
  */
+import { scenarioSkillKey } from '../../config.js';
 import { BLOCK_COLORS, MAX_LINES, blockLabel, clean, mapBlock, skillKeyLabel } from './blocks.js';
 
 /** A linha está revelada para este usuário (para todos, ou para ele em particular)? */
@@ -30,7 +31,12 @@ export function buildEditBlocks(blocks, { t, groups }) {
     groups: groups
       .map((group) => ({
         label: group.label,
-        options: group.options.filter((option) => !block.pericias.includes(option.key)),
+        options: group.options.filter(
+          (option) =>
+            !block.pericias.some(
+              (key) => key === option.key || scenarioSkillKey(key) === option.key,
+            ),
+        ),
       }))
       .filter((group) => group.options.length),
     linhas: block.linhas.map((line, lineIndex) => ({

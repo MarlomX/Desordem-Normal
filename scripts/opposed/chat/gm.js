@@ -2,7 +2,7 @@
  * Teste oposto: o que o mestre ativo grava (respostas, dano reservado) e os ganchos.
  * Parte de `opposed-chat.js` (v0.28.8).
  */
-import { SYSTEM_ID } from '../../config.js';
+import { SYSTEM_ID, scenarioSkillKey } from '../../config.js';
 import {
   actorResources,
   firstEffect,
@@ -89,7 +89,9 @@ async function registerAnswer(test) {
   // Esquiva: só vale se o ator tem a defesa livre com essa perícia (conferido pelo mestre)
   const dodge = firstEffect(actor, 'defesaLivre');
   const esquiva =
-    Boolean(flag.esquiva) && Boolean(dodge) && (dodge.params.pericia || 'acrobacia') === flag.skill;
+    Boolean(flag.esquiva) &&
+    Boolean(dodge) &&
+    scenarioSkillKey(dodge.params.pericia || 'acrobacia') === flag.skill;
   const next = registerSide(state, flag.lado, {
     actorUuid: actor.uuid,
     nome: actor.name,
