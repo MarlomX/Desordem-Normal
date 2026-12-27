@@ -22,25 +22,28 @@ export function traumaOutcome(result) {
 
 /**
  * Tabela de traumas (d20). Os textos ficam no arquivo de idioma (DESORDEM.Traumas.<key>).
- * - kind: 'collapse' | 'permanent' | 'fear' | 'stupor' | 'morale'
+ * - kind: 'collapse' | 'permanent' | 'fear' | 'outburst' | 'confusion' | 'stupor' | 'morale'
+ * - condition: condição (de `COMBAT_CONDITIONS`) que o trauma coloca na ficha
  * - extraDamage: com este trauma, cada dano emocional aumenta nesse valor
  * - attrMods / mods: modificador fixo por atributo-base / por perícia (somado ao total do teste)
- * - pdMaxLoss: perda permanente de PD máximo (acumula, como a laceração profunda)
+ * - pdMaxLoss: perda permanente de PD máximo (não acumula: rola de novo)
  */
 export const TRAUMAS = Object.freeze([
-  { key: 'colapsoTotal', min: 1, max: 4, kind: 'collapse' },
-  { key: 'estressePosTraumatico', min: 5, max: 6, kind: 'permanent', extraDamage: 1 },
-  { key: 'degradacaoCognitiva', min: 7, max: 8, kind: 'permanent', attrMods: { mente: -1 } },
-  { key: 'maculaPsiquica', min: 9, max: 10, kind: 'permanent', attrMods: { emocao: -1 } },
-  { key: 'chagaAlma', min: 11, max: 12, kind: 'permanent', pdMaxLoss: 2, stacks: true },
+  { key: 'colapsoTotal', min: 1, max: 5, kind: 'collapse' },
+  { key: 'estressePosTraumatico', min: 6, max: 6, kind: 'permanent', extraDamage: 1 },
+  { key: 'degradacaoCognitiva', min: 7, max: 7, kind: 'permanent', attrMods: { mente: -1 } },
+  { key: 'maculaPsiquica', min: 8, max: 8, kind: 'permanent', attrMods: { emocao: -1 } },
+  { key: 'chagaAlma', min: 9, max: 9, kind: 'permanent', pdMaxLoss: 2 },
   {
     key: 'retracaoDefensiva',
-    min: 13,
-    max: 14,
+    min: 10,
+    max: 10,
     kind: 'permanent',
     mods: { persuasao: -2, intuicao: -2 },
   },
-  { key: 'panico', min: 15, max: 17, kind: 'fear' },
+  { key: 'panico', min: 11, max: 13, kind: 'fear' },
+  { key: 'surtoPsicotico', min: 14, max: 15, kind: 'outburst' },
+  { key: 'confusao', min: 16, max: 17, kind: 'confusion', condition: 'confuso' },
   { key: 'estupor', min: 18, max: 19, kind: 'stupor' },
   { key: 'injecaoAnimo', min: 20, max: Infinity, kind: 'morale' },
 ]);
@@ -51,10 +54,10 @@ export function lookupTrauma(value) {
   return TRAUMAS.find((entry) => v >= entry.min && v <= entry.max);
 }
 
-/** Entrada sorteada e se é preciso rolar de novo (trauma persistente que já tem, exceto os que acumulam). */
+/** Entrada sorteada e se é preciso rolar de novo (trauma persistente que já tem). */
 export function pickTrauma(value, owned = []) {
   const entry = lookupTrauma(value);
-  const reroll = entry.kind === 'permanent' && !entry.stacks && owned.includes(entry.key);
+  const reroll = entry.kind === 'permanent' && owned.includes(entry.key);
   return { entry, reroll };
 }
 
@@ -97,6 +100,14 @@ export function applyTrauma(state, entry, effect = null) {
   if (entry.kind === 'collapse') return { ...next, colapso: true };
   if (entry.kind === 'fear') return { ...next, pavor: increaseFear(next.pavor) };
   if (entry.kind === 'stupor') return { ...next, estupor: true };
+  // O surto psicótico não muda a ficha: o cartão diz o que fazer na próxima ação
+  if (entry.kind === 'outburst') return next;
+  if (entry.kind === 'confusion') {
+    // Quem já está confuso não ganha a condição de novo
+    const confused = next.efeitos.some((e) => e?.chave === `cond:${entry.condition}`);
+    if (effect && !confused) next.efeitos.push(effect);
+    return next;
+  }
   if (entry.kind === 'morale') return { ...next, pd: Math.min(next.pdMax, next.pd + 1) };
 
   if (effect) next.efeitos.push(effect);

@@ -472,15 +472,15 @@
         "Descricao": "A grave, permanent cut. Maximum HP is reduced by 2 forever. It can happen several times, and the effects stack."
       },
       "semOlho": {
-        "Nome": "Missing Eye",
+        "Nome": "Impaired Eye",
         "Descricao": "Loses the use of an eye: −1 to Perception and Marksmanship."
       },
       "semMao": {
-        "Nome": "Missing Hand",
+        "Nome": "Impaired Hand",
         "Descricao": "Loses the use of a hand or an arm. Can only wield one item; on two-handed tasks, takes a step reduction or fails automatically, at the GM's discretion."
       },
       "semPe": {
-        "Nome": "Missing Foot",
+        "Nome": "Impaired Leg",
         "Descricao": "Loses the use of a foot or a leg. Takes two step reductions when advancing in foot chases and on movement actions."
       },
       "tendaoComprometido": {
@@ -505,7 +505,7 @@
         "DescricaoModerno": "A mark that keeps people away: −2 to Charisma and +1 to Intimidation."
       },
       "contusao": {
-        "Nome": "Bruise",
+        "Nome": "Bruise (old injury)",
         "Descricao": "A blow too hard to shrug off: Physical drops one step until the end of the scene."
       },
       "surtoAdrenalina": {
@@ -548,7 +548,7 @@
       },
       "chagaAlma": {
         "Nome": "Wound of the Soul",
-        "Descricao": "Something breaks in the spirit. Maximum DP is reduced by 2 until cured. It can happen several times, and the effects stack."
+        "Descricao": "Something breaks in the spirit. Maximum PD drops by 2 until healed."
       },
       "retracaoDefensiva": {
         "Nome": "Defensive Withdrawal",
@@ -556,8 +556,16 @@
         "DescricaoModerno": "The character shuts down and avoids social contact: −2 to Charisma and Intuition. Lasts until cured."
       },
       "panico": {
-        "Nome": "Panic",
+        "Nome": "Wave of Fear",
         "Descricao": "Gains a dread die (d6). If the character already has dread, the die goes up one step."
+      },
+      "surtoPsicotico": {
+        "Nome": "Psychotic Break",
+        "Descricao": "The mind breaks into violence: the next action must be an attack on a random being in the scene, with the weapon in hand or a punch. If alone, the action is lost."
+      },
+      "confusao": {
+        "Nome": "Confusion",
+        "Descricao": "Thoughts get tangled: confused until the end of the scene."
       },
       "estupor": {
         "Nome": "Catatonic Stupor",
@@ -590,7 +598,9 @@
         "Rolar": "Could not roll the table. Try again."
       },
       "Manual": "Choose the effect instead of rolling (GM)",
-      "ManualRolar": "Roll normally"
+      "ManualRolar": "Roll normally",
+      "AvisoPatamar": "Tier bonus: +{n} on the d20.",
+      "BonusPatamar": "Tier bonus +{n}: result {total}."
     },
     "FalhaCritica": {
       "RolagensTabela": "d8 on the table",
@@ -604,7 +614,7 @@
         "Descricao": "The failure becomes an awkward moment: the player describes the scene. No rules effect."
       },
       "machucado": {
-        "Nome": "Hurt",
+        "Nome": "Bruise",
         "Descricao": "You hurt yourself trying: Physical drops one step until the end of the scene."
       },
       "desatencao": {
@@ -1831,6 +1841,10 @@
       "ocultacaoTotal": {
         "Nome": "Total concealment",
         "Descricao": "Whoever attacks you takes −2 steps on the attack."
+      },
+      "confuso": {
+        "Nome": "Confused",
+        "Descricao": "Roll 1d6 at the start of each round. 1: stands still, muttering. 2: spends the action helping an enemy or hindering an ally. 3: drops a held, worn or carried item. 4: moves in a random direction. 5: attacks a random nearby being, or oneself. 6: the condition ends and acts normally."
       }
     },
     "Notas": {

@@ -91,31 +91,36 @@ export const outcomeEffects = (outcome) => [...OUTCOME_EFFECTS[outcome]];
  */
 export const LESIONS = Object.freeze([
   { key: 'morteSubita', min: 1, max: 4, kind: 'death' },
-  { key: 'morteLenta', min: 5, max: 9, kind: 'slowDeath' },
-  { key: 'lacearacaoProfunda', min: 10, max: 10, kind: 'permanent', pvMaxLoss: 2, stacks: true },
-  { key: 'semOlho', min: 11, max: 11, kind: 'permanent', mods: { percepcao: -1, pontaria: -1 } },
-  { key: 'semMao', min: 12, max: 12, kind: 'permanent' },
-  { key: 'semPe', min: 13, max: 13, kind: 'permanent' },
-  { key: 'tendaoComprometido', min: 14, max: 14, kind: 'permanent', mods: { acrobacia: -2 } },
-  { key: 'musculoComprometido', min: 15, max: 15, kind: 'permanent', mods: { atletismo: -2 } },
-  { key: 'orgaoInternoComprometido', min: 16, max: 16, kind: 'permanent', mods: { vigor: -2 } },
+  { key: 'morteLenta', min: 5, max: 10, kind: 'slowDeath' },
+  { key: 'lacearacaoProfunda', min: 11, max: 11, kind: 'permanent', pvMaxLoss: 2, stacks: true },
+  { key: 'semOlho', min: 12, max: 12, kind: 'permanent', mods: { percepcao: -1, pontaria: -1 } },
+  { key: 'semMao', min: 13, max: 13, kind: 'permanent' },
+  { key: 'semPe', min: 14, max: 14, kind: 'permanent' },
+  { key: 'tendaoComprometido', min: 15, max: 15, kind: 'permanent', mods: { acrobacia: -2 } },
+  { key: 'musculoComprometido', min: 16, max: 16, kind: 'permanent', mods: { atletismo: -2 } },
+  { key: 'orgaoInternoComprometido', min: 17, max: 17, kind: 'permanent', mods: { vigor: -2 } },
   {
     key: 'orgaoSensorialComprometido',
-    min: 17,
-    max: 17,
+    min: 18,
+    max: 18,
     kind: 'permanent',
     mods: { percepcao: -2 },
   },
   {
     key: 'cicatrizAssustadora',
-    min: 18,
-    max: 18,
+    min: 19,
+    max: 19,
     kind: 'permanent',
     mods: { persuasao: -2, intimidar: 1 },
   },
-  { key: 'contusao', min: 19, max: 19, kind: 'temporary' },
   { key: 'surtoAdrenalina', min: 20, max: Infinity, kind: 'adrenaline' },
 ]);
+
+/**
+ * A contusão saiu da tabela no playtest Gamma, mas continua existindo como efeito pronto: fichas e
+ * o compêndio já a têm. Ela não é sorteada.
+ */
+export const CONTUSION = Object.freeze({ key: 'contusao', kind: 'temporary' });
 
 /**
  * Junta o dano não letal vindo de dois caminhos: o marcador direto (dano de arma não letal que

@@ -10,6 +10,7 @@ import { tableDiceCount, tableDie, nextTableState, tableView } from './pending-t
 import { drawLesion, applyLesionDraw } from './health.js';
 import { drawTrauma, applyTraumaDraw } from './mind.js';
 import { ownedTableKeys } from './condition-tables.js';
+import { tableTierBonus } from './tier.js';
 import { drawDisaster, applyDisasterDraw, disasterChoices } from './critical-chat.js';
 import { t } from '../shared/i18n.js';
 import { SOCKET, onSocketAction, canWriteOrAsk } from '../shared/socket.js';
@@ -109,12 +110,15 @@ async function askAndDraw(message, pending, actor) {
           options: disasterChoices(),
         }
       : null;
+  // Bônus de patamar (pelo nível): só nas tabelas de lesão e de trauma
+  const bonus = pending.kind === 'disaster' ? 0 : tableTierBonus(actor.system.nivel);
   const content = await render(TEMPLATE_JANELA, {
     titulo: t(`DESORDEM.Tabela.Titulo.${pending.kind}`),
     sides,
     dice: Array.from({ length: count }, (_, i) => i),
     aviso: count > 1 ? t('DESORDEM.Tabela.AvisoNaoLetal') : '',
     manual,
+    avisoPatamar: bonus ? t('DESORDEM.Tabela.AvisoPatamar').replace('{n}', bonus) : '',
   });
 
   // Fica numa variável de fora: se a janela for fechada no X durante o suspense, o sorteio já
@@ -145,9 +149,10 @@ async function askAndDraw(message, pending, actor) {
               drawn = await drawLesion(
                 ownedTableKeys(actor.system.efeitos, 'lesao'),
                 pending.nonLethal,
+                bonus,
               );
             } else if (pending.kind === 'trauma') {
-              drawn = await drawTrauma(ownedTableKeys(actor.system.efeitos, 'trauma'));
+              drawn = await drawTrauma(ownedTableKeys(actor.system.efeitos, 'trauma'), bonus);
             } else {
               drawn = await drawDisaster(manualValue);
             }

@@ -9,6 +9,7 @@ import {
   outcomeEffects,
   LESIONS,
   lookupLesion,
+  CONTUSION,
   pickLesion,
   lesionRollCount,
   bestLesionRoll,
@@ -110,18 +111,18 @@ test('lookupLesion: faixas e valores extremos', () => {
   assert.equal(lookupLesion(1).key, 'morteSubita');
   assert.equal(lookupLesion(4).key, 'morteSubita');
   assert.equal(lookupLesion(5).key, 'morteLenta');
-  assert.equal(lookupLesion(9).key, 'morteLenta');
-  assert.equal(lookupLesion(10).key, 'lacearacaoProfunda');
-  assert.equal(lookupLesion(19).key, 'contusao');
+  assert.equal(lookupLesion(10).key, 'morteLenta');
+  assert.equal(lookupLesion(11).key, 'lacearacaoProfunda');
+  assert.equal(lookupLesion(19).key, 'cicatrizAssustadora');
   assert.equal(lookupLesion(20).key, 'surtoAdrenalina');
   assert.equal(lookupLesion(25).key, 'surtoAdrenalina');
   assert.equal(lookupLesion(-3).key, 'morteSubita');
 });
 
 test('lesão permanente repetida pede nova rolagem, exceto laceração profunda', () => {
-  assert.equal(pickLesion(11, ['semOlho']).reroll, true);
-  assert.equal(pickLesion(11, []).reroll, false);
-  assert.equal(pickLesion(10, ['lacearacaoProfunda']).reroll, false);
+  assert.equal(pickLesion(12, ['semOlho']).reroll, true);
+  assert.equal(pickLesion(12, []).reroll, false);
+  assert.equal(pickLesion(11, ['lacearacaoProfunda']).reroll, false);
   assert.equal(pickLesion(19, []).reroll, false);
 });
 
@@ -162,8 +163,8 @@ test('morte súbita mata; morte lenta cura 1 PV, acorda, marca a morte lenta e t
 
 test('laceração profunda reduz o PV máximo em 2 (acumula) e tira o moribundo', () => {
   let s = base({ pv: 0, pvMax: 10, moribundo: true });
-  s = lesion(s, 10);
-  s = lesion(s, 10);
+  s = lesion(s, 11);
+  s = lesion(s, 11);
   assert.deepEqual(
     [s.pvMax, s.pv, keys(s), s.moribundo],
     [6, 0, ['lesao:lacearacaoProfunda', 'lesao:lacearacaoProfunda'], false],
@@ -172,16 +173,16 @@ test('laceração profunda reduz o PV máximo em 2 (acumula) e tira o moribundo'
 
 test('qualquer lesão de quem sobrevive tira o moribundo, mas não o inconsciente', () => {
   const dying = () => base({ pv: 0, inconsciente: true, moribundo: true });
-  for (const roll of [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
+  for (const roll of [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
     const s = applyLesion(dying(), lookupLesion(roll));
     assert.equal(s.moribundo, false, `d20 = ${roll}`);
     assert.equal(s.morto, false, `d20 = ${roll}`);
   }
-  // contusão e as lesões permanentes não acordam ninguém
+  // as lesões permanentes não acordam ninguém
   assert.equal(applyLesion(dying(), lookupLesion(19)).inconsciente, true);
-  assert.equal(applyLesion(dying(), lookupLesion(11)).inconsciente, true);
+  assert.equal(applyLesion(dying(), lookupLesion(12)).inconsciente, true);
   // quem não estava moribundo continua sem estar
-  assert.equal(applyLesion(base(), lookupLesion(11)).moribundo, false);
+  assert.equal(applyLesion(base(), lookupLesion(12)).moribundo, false);
 });
 
 test('a morte súbita não mexe no moribundo (o personagem está morto)', () => {
@@ -190,23 +191,24 @@ test('a morte súbita não mexe no moribundo (o personagem está morto)', () => 
 });
 
 test('laceração limita o PV atual ao novo máximo e o máximo não fica negativo', () => {
-  const s = applyLesion(base({ pv: 5, pvMax: 6 }), lookupLesion(10));
+  const s = applyLesion(base({ pv: 5, pvMax: 6 }), lookupLesion(11));
   assert.deepEqual([s.pv, s.pvMax], [4, 4]);
-  assert.equal(applyLesion(base({ pvMax: 1 }), lookupLesion(10)).pvMax, 0);
+  assert.equal(applyLesion(base({ pvMax: 1 }), lookupLesion(11)).pvMax, 0);
 });
 
-test('lesões permanentes e a contusão viram efeitos; a contusão não se repete; adrenalina não', () => {
-  const s = lesion(base(), 11);
+test('lesões permanentes viram efeitos; a contusão antiga não se repete; adrenalina não', () => {
+  const s = lesion(base(), 12);
   assert.deepEqual(keys(s), ['lesao:semOlho']);
-  const c = lesion(base(), 19);
+  const bruise = tableEffect('lesao', CONTUSION, 'c1');
+  const c = applyLesion(base(), CONTUSION, bruise);
   assert.deepEqual(keys(c), ['lesao:contusao']);
-  assert.deepEqual(keys(lesion(c, 19)), ['lesao:contusao']);
+  assert.deepEqual(keys(applyLesion(c, CONTUSION, bruise)), ['lesao:contusao']);
   assert.deepEqual(keys(applyLesion(base(), lookupLesion(20))), []);
   // Sem o efeito (chamada antiga): nada entra na lista
-  assert.deepEqual(keys(applyLesion(base(), lookupLesion(11))), []);
+  assert.deepEqual(keys(applyLesion(base(), lookupLesion(12))), []);
   // A lista original não muda
   const original = base();
-  lesion(original, 11);
+  lesion(original, 12);
   assert.deepEqual(original.efeitos, []);
   const a = applyLesion(base({ pvMax: 1, pv: 1 }), lookupLesion(20));
   assert.equal(a.pv, 1); // limitado ao PV máximo

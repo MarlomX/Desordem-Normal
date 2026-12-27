@@ -1,13 +1,13 @@
 {
-  "_id": "dnEfeitoCq7k79Ar",
-  "_key": "!items!dnEfeitoCq7k79Ar",
+  "_id": "dnEfeitoAPFAZPMY",
+  "_key": "!items!dnEfeitoAPFAZPMY",
   "name": "Contusão",
   "type": "efeito",
-  "img": "icons/svg/blood.svg",
+  "img": "icons/svg/hazard.svg",
   "system": {
-    "descricao": "Um golpe forte demais: o Físico diminui um passo até o fim da cena.",
+    "descricao": "Você se fere na tentativa: o Físico cai um passo até o fim da cena.",
     "duracao": "cena",
-    "chave": "lesao:contusao",
+    "chave": "falha:machucado",
     "efeitos": [
       {
         "id": "m0",
@@ -23,7 +23,7 @@
     ]
   },
   "effects": [],
-  "folder": "dnPastaEfeito002",
+  "folder": "dnPastaEfeito005",
   "sort": 100000,
   "ownership": {
     "default": 0

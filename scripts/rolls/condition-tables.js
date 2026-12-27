@@ -14,14 +14,18 @@
  * - os efeitos do catálogo montados da tabela (`tableEffectEntries`).
  */
 import { scenarioId } from '../config.js';
-import { LESIONS } from './injury.js';
+import { LESIONS, CONTUSION } from './injury.js';
 import { TRAUMAS } from './emotional.js';
 import { DISASTERS } from './critical-failure.js';
 import { normalizeEffect } from './ability-effects.js';
 import { normalizeSheetEffects } from './effects.js';
 
 /** Tipos de tabela e o prefixo das chaves dos efeitos que elas criam. */
-export const TABLE_KINDS = Object.freeze({ lesao: LESIONS, trauma: TRAUMAS });
+export const TABLE_KINDS = Object.freeze({
+  // A contusão não é mais sorteada, mas continua um efeito pronto de lesão
+  lesao: Object.freeze([...LESIONS, CONTUSION]),
+  trauma: TRAUMAS,
+});
 
 /** Passo simples para os efeitos prontos (`pericias` = dado de qualquer perícia). */
 const step = (params) => ({ tipo: 'passo', params: { passos: -1, teste: 'qualquer', ...params } });
@@ -45,6 +49,8 @@ export const COMBAT_CONDITIONS = Object.freeze([
   { key: 'coberturaTotal', efeitos: [] },
   { key: 'ocultacaoLeve', efeitos: [] },
   { key: 'ocultacaoTotal', efeitos: [] },
+  // Condição mental (Gamma): o mestre rola o d6 no começo de cada rodada; sai no fim da cena
+  { key: 'confuso', efeitos: [], duracao: 'cena' },
 ]);
 
 /** Efeitos de falha crítica que ficam na ficha (−1 passo num atributo até o fim da cena). */
@@ -55,7 +61,7 @@ export const DISASTER_EFFECTS = Object.freeze(DISASTERS.filter((entry) => entry.
  * idioma (`<base>.<chave>.Nome` / `.Descricao`) e a duração da cópia.
  */
 const PRESETS = Object.freeze({
-  lesao: { list: LESIONS, base: 'DESORDEM.Lesoes' },
+  lesao: { list: TABLE_KINDS.lesao, base: 'DESORDEM.Lesoes' },
   trauma: { list: TRAUMAS, base: 'DESORDEM.Traumas' },
   cond: { list: COMBAT_CONDITIONS, base: 'DESORDEM.Condicoes' },
   falha: { list: DISASTER_EFFECTS, base: 'DESORDEM.FalhaCritica' },
@@ -155,7 +161,7 @@ export function presetEntries(kind, entry) {
 
 /** Duração da cópia de um efeito pronto: lesões e traumas permanentes, condições até remover. */
 export function presetDuration(kind, entry) {
-  if (kind === 'cond') return 'manual';
+  if (kind === 'cond') return entry.duracao ?? 'manual';
   if (kind === 'falha') return 'cena';
   return entry.kind === 'temporary' ? 'cena' : 'permanente';
 }
@@ -170,7 +176,7 @@ export function clearPresetText(effect) {
 
 /**
  * Chaves (das tabelas) das lesões ou dos traumas que a ficha tem, repetidas se houver mais de um
- * (Laceração Profunda, Chaga da Alma). É o «owned» de `pickLesion` / `pickTrauma`.
+ * (Laceração Profunda). É o «owned» de `pickLesion` / `pickTrauma`.
  * @param {object[]} effects `system.efeitos`.
  * @param {'lesao'|'trauma'} kind
  */
@@ -179,6 +185,12 @@ export function ownedTableKeys(effects, kind) {
     .map((effect) => tableEntryOf(effect.chave))
     .filter((found) => found?.kind === kind)
     .map((found) => found.entry.key);
+}
+
+/** Efeito da condição que um trauma coloca na ficha (confuso), ou `null` se ele não põe nenhuma. */
+export function traumaConditionEffect(entry, id = '') {
+  const condition = COMBAT_CONDITIONS.find((c) => c.key === entry?.condition);
+  return condition ? tableEffect('cond', condition, id) : null;
 }
 
 /** A ficha tem a contusão (o efeito dela)? */

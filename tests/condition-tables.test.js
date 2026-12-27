@@ -7,6 +7,7 @@ import {
   tableEntryOf,
   ownedTableKeys,
   hasContusion,
+  TABLE_KINDS,
   effectText,
   legacyTableEffects,
   legacyMaxLoss,
@@ -34,7 +35,7 @@ import { normalizeEffect } from '../scripts/rolls/ability-effects.js';
 const lesion = (key) =>
   tableEffect(
     'lesao',
-    LESIONS.find((e) => e.key === key),
+    TABLE_KINDS.lesao.find((e) => e.key === key),
     key,
   );
 const trauma = (key) =>
@@ -47,12 +48,12 @@ const trauma = (key) =>
 // ---------- Efeitos das tabelas ----------
 
 test('storesEffect: lesões permanentes, contusão e traumas persistentes ficam na ficha', () => {
-  assert.equal(storesEffect(lookupLesion(11)), true);
+  assert.equal(storesEffect(lookupLesion(12)), true);
   assert.equal(storesEffect(lookupLesion(19)), true);
   assert.equal(storesEffect(lookupLesion(1)), false);
   assert.equal(storesEffect(lookupLesion(20)), false);
-  assert.equal(storesEffect(lookupTrauma(5)), true);
-  assert.equal(storesEffect(lookupTrauma(16)), false);
+  assert.equal(storesEffect(lookupTrauma(6)), true);
+  assert.equal(storesEffect(lookupTrauma(11)), false);
   assert.equal(storesEffect(lookupTrauma(18)), false);
 });
 
@@ -111,10 +112,10 @@ test('tableEntryOf e ownedTableKeys: as chaves das tabelas, repetidas; o resto �
   assert.deepEqual(ownedTableKeys(effects, 'trauma'), ['panico']);
   // «já tem, role de novo» continua igual, agora pelas chaves dos efeitos
   const owned = ownedTableKeys([lesion('semOlho')], 'lesao');
-  assert.equal(pickLesion(11, owned).reroll, true);
-  assert.equal(pickLesion(10, ownedTableKeys(effects, 'lesao')).reroll, false);
+  assert.equal(pickLesion(12, owned).reroll, true);
+  assert.equal(pickLesion(11, ownedTableKeys(effects, 'lesao')).reroll, false);
   assert.equal(
-    pickTrauma(8, ownedTableKeys([trauma('degradacaoCognitiva')], 'trauma')).reroll,
+    pickTrauma(7, ownedTableKeys([trauma('degradacaoCognitiva')], 'trauma')).reroll,
     true,
   );
 });

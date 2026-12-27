@@ -17,7 +17,7 @@ import { createPending } from './pending-table.js';
 import { isThreat } from './threat.js';
 
 const TEMPLATE_TRAUMA = `systems/${SYSTEM_ID}/templates/chat/trauma.hbs`;
-import { storesEffect, tableEffect } from './condition-tables.js';
+import { storesEffect, tableEffect, traumaConditionEffect } from './condition-tables.js';
 import { emotionalExtra } from './effects.js';
 
 const TEMPLATE_TABELA = `systems/${SYSTEM_ID}/templates/chat/tabela.hbs`;
@@ -58,22 +58,24 @@ function mindUpdate(state, testsInScene) {
  * Rola na tabela de traumas (d20), repetindo enquanto cair um trauma persistente que o
  * personagem já tem. Só rola e escolhe a entrada: aplicar o trauma à ficha é `applyTraumaDraw`.
  * @param {string[]} owned Chaves dos traumas que o personagem já possui.
+ * @param {number} [bonus=0] Bônus de patamar somado ao d20 (`tableTierBonus`).
  * @returns {Promise<{entry: object, rolls: Roll[], shown: number[]}>} `rolls` são todos os d20
  *   rolados (inclui repetições) e `shown` é o valor da última tentativa (o que a janela mostra).
  */
-export async function drawTrauma(owned) {
+export async function drawTrauma(owned, bonus = 0) {
   const allRolls = [];
   for (let attempt = 0; attempt < MAX_TRAUMA_REROLLS; attempt++) {
     const roll = await new Roll(`1d${TRAUMA_DIE}`).evaluate();
     allRolls.push(roll);
-    const { entry, reroll } = pickTrauma(roll.total, owned);
-    if (!reroll) return { entry, rolls: allRolls, shown: [roll.total] };
+    const { entry, reroll } = pickTrauma(roll.total + bonus, owned);
+    if (!reroll) return { entry, rolls: allRolls, shown: [roll.total], bonus };
   }
   // Praticamente inalcançável; evita laço infinito
   return {
-    entry: TRAUMAS.find((e) => e.key === 'chagaAlma'),
+    entry: TRAUMAS.find((e) => e.key === 'panico'),
     rolls: allRolls,
     shown: [allRolls.at(-1).total],
+    bonus,
   };
 }
 
@@ -88,7 +90,7 @@ export async function applyTraumaDraw(actor, pending, drawn) {
   // Trauma que fica na ficha: vira um efeito da aba Condição (texto traduzido pela chave)
   const effect = storesEffect(drawn.entry)
     ? tableEffect('trauma', drawn.entry, foundry.utils.randomID())
-    : null;
+    : traumaConditionEffect(drawn.entry, foundry.utils.randomID());
   const state = applyTrauma(mindState(actor), drawn.entry, effect);
   await actor.update(mindUpdate(state));
   const context = buildTableResultContext({
@@ -96,6 +98,8 @@ export async function applyTraumaDraw(actor, pending, drawn) {
     entry: drawn.entry,
     rolls: drawn.rolls.map((roll) => roll.total),
     testNumber: pending.testNumber,
+    bonus: drawn.bonus,
+    total: drawn.shown[0] + drawn.bonus,
   });
   await postMessage({
     actor,

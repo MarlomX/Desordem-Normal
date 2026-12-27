@@ -69,10 +69,11 @@ function healthUpdate(state, testsInScene) {
  * entrada: aplicar a lesão à ficha é `applyLesionDraw`.
  * @param {string[]} owned Chaves das lesões que o personagem já possui.
  * @param {boolean} nonLethal
+ * @param {number} [bonus=0] Bônus de patamar somado ao d20 (`tableTierBonus`).
  * @returns {Promise<{entry: object, rolls: Roll[], shown: number[]}>} `rolls` são todos os d20
  *   rolados (inclui repetições) e `shown` são os valores da última tentativa (os que a janela mostra).
  */
-export async function drawLesion(owned, nonLethal) {
+export async function drawLesion(owned, nonLethal, bonus = 0) {
   const allRolls = [];
   for (let attempt = 0; attempt < MAX_LESION_REROLLS; attempt++) {
     const rolls = await Promise.all(
@@ -82,12 +83,17 @@ export async function drawLesion(owned, nonLethal) {
     );
     allRolls.push(...rolls);
     const shown = rolls.map((r) => r.total);
-    const { entry, reroll } = pickLesion(bestLesionRoll(shown), owned);
-    if (!reroll) return { entry, rolls: allRolls, shown };
+    const { entry, reroll } = pickLesion(bestLesionRoll(shown) + bonus, owned);
+    if (!reroll) return { entry, rolls: allRolls, shown, bonus };
   }
   // Praticamente inalcançável; evita laço infinito
   const shown = allRolls.slice(-lesionRollCount(nonLethal)).map((r) => r.total);
-  return { entry: LESIONS.find((e) => e.key === 'lacearacaoProfunda'), rolls: allRolls, shown };
+  return {
+    entry: LESIONS.find((e) => e.key === 'lacearacaoProfunda'),
+    rolls: allRolls,
+    shown,
+    bonus,
+  };
 }
 
 /**
@@ -111,6 +117,8 @@ export async function applyLesionDraw(actor, pending, drawn) {
     rolls: drawn.rolls.map((roll) => roll.total),
     testNumber: pending.testNumber,
     nonLethal: pending.nonLethal,
+    bonus: drawn.bonus,
+    total: bestLesionRoll(drawn.shown) + drawn.bonus,
     recoveredDying: before.moribundo && !state.moribundo,
   });
   await postMessage({

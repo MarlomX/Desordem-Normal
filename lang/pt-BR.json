@@ -472,15 +472,15 @@
         "Descricao": "Um corte grave e permanente. O PV máximo diminui em 2 para sempre. Pode ocorrer várias vezes, e os efeitos se acumulam."
       },
       "semOlho": {
-        "Nome": "Sem Olho",
+        "Nome": "Olho Comprometido",
         "Descricao": "Perde o uso de um olho: −1 em Percepção e em Pontaria."
       },
       "semMao": {
-        "Nome": "Sem Mão",
+        "Nome": "Mão Comprometida",
         "Descricao": "Perde o uso de uma mão ou de um braço. Só consegue empunhar um item; em tarefas de duas mãos, sofre uma redução de passo ou falha automaticamente, a critério do mestre."
       },
       "semPe": {
-        "Nome": "Sem Pé",
+        "Nome": "Perna Comprometida",
         "Descricao": "Perde o uso de um pé ou de uma perna. Sofre duas reduções de passo ao avançar em perseguições a pé e em ações de movimento."
       },
       "tendaoComprometido": {
@@ -505,7 +505,7 @@
         "DescricaoModerno": "Uma marca que afasta as pessoas: −2 em Carisma e +1 em Intimidar."
       },
       "contusao": {
-        "Nome": "Contusão",
+        "Nome": "Contusão (lesão antiga)",
         "Descricao": "Um golpe forte demais: o Físico diminui um passo até o fim da cena."
       },
       "surtoAdrenalina": {
@@ -548,7 +548,7 @@
       },
       "chagaAlma": {
         "Nome": "Chaga da Alma",
-        "Descricao": "Algo se quebra no espírito. O PD máximo diminui em 2 até a cura. Pode ocorrer várias vezes, e os efeitos se acumulam."
+        "Descricao": "Algo se quebra no espírito. O PD máximo diminui em 2 até a cura."
       },
       "retracaoDefensiva": {
         "Nome": "Retração Defensiva",
@@ -556,8 +556,16 @@
         "DescricaoModerno": "O personagem se fecha e evita contato social: −2 em Carisma e em Intuição. Dura até ser curado."
       },
       "panico": {
-        "Nome": "Pânico",
+        "Nome": "Onda de Medo",
         "Descricao": "Recebe um dado de pavor (d6). Se já tem pavor, o dado sobe um passo."
+      },
+      "surtoPsicotico": {
+        "Nome": "Surto Psicótico",
+        "Descricao": "A mente se rompe em violência: a próxima ação deve ser atacar um ser da cena escolhido ao acaso, com a arma empunhada ou com um soco. Se estiver sozinho, a ação é perdida."
+      },
+      "confusao": {
+        "Nome": "Confusão",
+        "Descricao": "Os pensamentos se embaralham: fica confuso até o fim da cena."
       },
       "estupor": {
         "Nome": "Estupor Catatônico",
@@ -590,7 +598,9 @@
         "Rolar": "Não foi possível rolar a tabela. Tente de novo."
       },
       "Manual": "Escolher o efeito em vez de rolar (mestre)",
-      "ManualRolar": "Rolar normalmente"
+      "ManualRolar": "Rolar normalmente",
+      "AvisoPatamar": "Bônus de patamar: +{n} no d20.",
+      "BonusPatamar": "Bônus de patamar +{n}: resultado {total}."
     },
     "FalhaCritica": {
       "RolagensTabela": "d8 na tabela",
@@ -604,7 +614,7 @@
         "Descricao": "A falha vira um momento constrangedor: o jogador descreve a cena. Não há efeito de regras."
       },
       "machucado": {
-        "Nome": "Machucado",
+        "Nome": "Contusão",
         "Descricao": "Você se fere na tentativa: o Físico cai um passo até o fim da cena."
       },
       "desatencao": {
@@ -1831,6 +1841,10 @@
       "ocultacaoTotal": {
         "Nome": "Ocultação total",
         "Descricao": "Quem ataca você sofre −2 passos no ataque."
+      },
+      "confuso": {
+        "Nome": "Confuso",
+        "Descricao": "Role 1d6 no começo de cada rodada. 1: fica parado, murmurando. 2: gasta a ação ajudando um inimigo ou atrapalhando um aliado. 3: larga um item que segura, veste ou carrega. 4: anda em uma direção ao acaso. 5: ataca um ser próximo escolhido ao acaso, ou a si mesmo. 6: a condição acaba e age normalmente."
       }
     },
     "Notas": {

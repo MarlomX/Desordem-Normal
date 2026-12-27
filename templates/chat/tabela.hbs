@@ -5,6 +5,7 @@
 
   <div class="desordem-lesao__tabela">
     {{#if hasRolls}}<p class="desordem-teste__nota">{{localize rollsLabelKey}}: {{#each rolls}}{{#unless @first}}, {{/unless}}{{this}}{{/each}}</p>{{/if}}
+    {{#if bonus}}<p class="desordem-teste__nota">{{localize "DESORDEM.Tabela.BonusPatamar" n=bonus total=total}}</p>{{/if}}
     <p class="desordem-lesao__nome">{{localize nameKey}}</p>
     <p class="desordem-lesao__descricao">{{localize descriptionKey}}</p>
     {{#if detailKey}}<p class="desordem-teste__nota">{{localize detailKey n=amount}}</p>{{/if}}

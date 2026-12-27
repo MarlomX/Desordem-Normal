@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeito9iIdwBK2",
+  "_key": "!items!dnEfeito9iIdwBK2",
+  "name": "Confuso",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Role 1d6 no começo de cada rodada. 1: fica parado, murmurando. 2: gasta a ação ajudando um inimigo ou atrapalhando um aliado. 3: larga um item que segura, veste ou carrega. 4: anda em uma direção ao acaso. 5: ataca um ser próximo escolhido ao acaso, ou a si mesmo. 6: a condição acaba e age normalmente.",
+    "duracao": "cena",
+    "chave": "cond:confuso",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

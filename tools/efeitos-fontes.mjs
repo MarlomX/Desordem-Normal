@@ -20,7 +20,7 @@ import {
   storesEffect,
   tableEffect,
 } from '../scripts/rolls/condition-tables.js';
-import { LESIONS } from '../scripts/rolls/injury.js';
+import { CONTUSION, LESIONS } from '../scripts/rolls/injury.js';
 import { TRAUMAS } from '../scripts/rolls/emotional.js';
 
 /**
@@ -38,7 +38,7 @@ const FOLDERS = [
     kind: 'lesao',
     name: 'Saúde',
     img: 'icons/svg/blood.svg',
-    entries: LESIONS.filter((e) => e.kind === 'temporary'),
+    entries: [CONTUSION],
   },
   {
     kind: 'lesao',

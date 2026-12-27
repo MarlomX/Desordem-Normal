@@ -16,6 +16,7 @@ export const DISASTER_DIE = 8;
  */
 export const DISASTERS = Object.freeze([
   { key: 'vexame', n: 1, kind: 'narrative' },
+  // A chave continua «machucado»; o nome no jogo é «Contusão»
   { key: 'machucado', n: 2, kind: 'step', attr: 'fisico' },
   { key: 'desatencao', n: 3, kind: 'step', attr: 'mente' },
   { key: 'irritacao', n: 4, kind: 'step', attr: 'emocao' },
