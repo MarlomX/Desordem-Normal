@@ -3,7 +3,7 @@
  */
 import { stepShift, rollDie, defaultRng } from './dice.js';
 
-export const DEFAULT_DT = 7;
+export const DEFAULT_DT = 10;
 export const MAX_ROLLED = 4; // máximo de dados rolados por teste
 export const MAX_COUNTED = 3; // máximo de dados somados
 export const CRIT_MIN_VALUE = 6; // valor mínimo para sucesso crítico
@@ -54,7 +54,7 @@ export function planDice({ attrDie, skillDie, extraDice = [], stepMods = [] }) {
  * @param {Object} opts
  * @param {number} opts.attrDie Dado do atributo (4 a 12).
  * @param {number} opts.skillDie Dado da perícia (4 a 12).
- * @param {number} [opts.dt=7]
+ * @param {number} [opts.dt=10]
  * @param {number[]} [opts.extraDice=[]] Dados adicionais (ex.: [6] para +1d6).
  * @param {StepMod[]} [opts.stepMods=[]] Aumentos/reduções de passo.
  * @param {number} [opts.modifier=0] Modificador fixo somado ao total (ex.: penalidade de lesão).

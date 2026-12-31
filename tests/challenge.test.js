@@ -42,10 +42,10 @@ test('desafio novo vem com os padrões', () => {
     tipo: 'estendido',
     nome: 'Abrir o portão',
     pa: 10,
-    dt: 7,
+    dt: 10,
     modo: 'individual',
-    dtRapida: 8,
-    dtCautelosa: 6,
+    dtRapida: 13,
+    dtCautelosa: 10,
     custoPv: 0,
     somaPassar: 'ra',
     somaFalhar: 'nada',
@@ -142,8 +142,8 @@ test('updateChallengeField: valida cada campo', () => {
   assert.equal(updateChallengeField(base, 'pa', '').pa, 10);
   assert.equal(updateChallengeField(base, 'pa', '0').pa, 1);
   assert.equal(updateChallengeField(base, 'pa', '5000').pa, 999);
-  assert.equal(updateChallengeField(base, 'dt', '').dt, 7);
-  assert.equal(updateChallengeField(base, 'dt', '10').dt, 10);
+  assert.equal(updateChallengeField(base, 'dt', '').dt, 10);
+  assert.equal(updateChallengeField(base, 'dt', '13').dt, 13);
   assert.equal(updateChallengeField(base, 'modo', 'grupo').modo, 'grupo');
   assert.equal(updateChallengeField(base, 'modo', 'outro').modo, 'individual');
   assert.equal(updateChallengeField(base, 'somaPassar', 'rb').somaPassar, 'rb');

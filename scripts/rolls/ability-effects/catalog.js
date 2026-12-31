@@ -215,7 +215,7 @@ export const EFFECT_TYPES = Object.freeze({
   testeAcao: {
     custo: costField(),
     pericia: textField('medicina', 'skill'),
-    dt: intField(7, 1, 99),
+    dt: intField(10, 1, 99),
     resultado: choiceField(ACTION_RESULTS, 'curarPV'),
     dado: dieField(6),
     margem: intField(3, 1, 10),

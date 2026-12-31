@@ -22,6 +22,12 @@ import {
   selectionToOptions,
 } from '../scripts/rolls/roll-dialog.js';
 
+/**
+ * Desafio com DTs fixas (7, rápida 8, cautelosa 6): os totais destes testes foram pensados para
+ * elas, e não dependem da DT padrão dos desafios novos.
+ */
+const pinned = (...args) => ({ ...newChallenge(...args), dt: 7, dtRapida: 8, dtCautelosa: 6 });
+
 const result = (overrides = {}) => ({
   total: 9,
   highRoll: 6,
@@ -32,8 +38,8 @@ const result = (overrides = {}) => ({
   ...overrides,
 });
 
-test('predefinições: arrombar (1 PV por teste) e escalar (8/6, individual)', () => {
-  const lock = newChallenge('a', 'Baú', 'arrombar');
+test('predefinições: arrombar (1 PV por teste) e escalar (13/10, individual)', () => {
+  const lock = pinned('a', 'Baú', 'arrombar');
   assert.equal(lock.tipo, 'arrombar');
   assert.equal(lock.somaPassar, 'ra');
   assert.equal(lock.somaFalhar, 'nada');
@@ -41,17 +47,17 @@ test('predefinições: arrombar (1 PV por teste) e escalar (8/6, individual)', (
   const climb = newChallenge('e', 'Muro', 'escalar');
   assert.equal(climb.tipo, 'escalar');
   assert.equal(climb.pa, 10);
-  assert.equal(climb.dtRapida, 8);
-  assert.equal(climb.dtCautelosa, 6);
+  assert.equal(climb.dtRapida, 13);
+  assert.equal(climb.dtCautelosa, 10);
   assert.equal(climb.custoPv, 0);
-  assert.equal(newChallenge('x', 'X', 'outro').tipo, 'estendido');
+  assert.equal(pinned('x', 'X', 'outro').tipo, 'estendido');
   // Tudo editável no arrombar (é um teste estendido com outros padrões)
   assert.equal(updateChallengeField(lock, 'custoPv', '0').custoPv, 0);
   assert.equal(updateChallengeField(lock, 'modo', 'grupo').modo, 'grupo');
 });
 
 test('escalar é sempre individual', () => {
-  const climb = newChallenge('e', 'Muro', 'escalar');
+  const climb = pinned('e', 'Muro', 'escalar');
   assert.equal(updateChallengeField(climb, 'modo', 'grupo').modo, 'individual');
   assert.equal(normalizeChallenge({ ...climb, modo: 'grupo' }).modo, 'individual');
 });
@@ -59,24 +65,24 @@ test('escalar é sempre individual', () => {
 test('campos novos: DTs da escalada e custo, com limites e texto vazio', () => {
   const climb = newChallenge('e', 'Muro', 'escalar');
   assert.equal(updateChallengeField(climb, 'dtRapida', '10').dtRapida, 10);
-  assert.equal(updateChallengeField(climb, 'dtCautelosa', '').dtCautelosa, 6);
+  assert.equal(updateChallengeField(climb, 'dtCautelosa', '').dtCautelosa, 10);
   assert.equal(updateChallengeField(climb, 'custoPv', '99').custoPv, 20);
   assert.equal(updateChallengeField(climb, 'custoPv', '-1').custoPv, 0);
   // Desafios antigos (sem os campos) ganham os padrões
   const old = normalizeChallenge({ id: 'v', tipo: 'estendido' });
-  assert.deepEqual([old.dtRapida, old.dtCautelosa, old.custoPv], [8, 6, 0]);
+  assert.deepEqual([old.dtRapida, old.dtCautelosa, old.custoPv], [13, 10, 0]);
 });
 
 test('DT por abordagem', () => {
-  const climb = { ...newChallenge('e', 'Muro', 'escalar'), dtRapida: 9, dtCautelosa: 5 };
+  const climb = { ...pinned('e', 'Muro', 'escalar'), dtRapida: 9, dtCautelosa: 5 };
   assert.equal(challengeDtFor(climb, 'rapida'), 9);
   assert.equal(challengeDtFor(climb, 'cautelosa'), 5);
   assert.equal(challengeDtFor(climb, undefined), 9);
-  assert.equal(challengeDtFor({ ...newChallenge('x'), dt: 11 }, 'cautelosa'), 11);
+  assert.equal(challengeDtFor({ ...pinned('x'), dt: 11 }, 'cautelosa'), 11);
 });
 
 test('registro da escalada: a abordagem decide a soma e falhar é queda', () => {
-  const climb = newChallenge('e', 'Muro', 'escalar');
+  const climb = pinned('e', 'Muro', 'escalar');
   const fast = createChallengeTestFlag({ challenge: climb, actorId: 'a', abordagem: 'rapida' });
   assert.deepEqual(
     [fast.abordagem, fast.dt, fast.somaPassar, fast.somaFalhar, fast.queda],
@@ -111,18 +117,18 @@ test('registro da escalada: a abordagem decide a soma e falhar é queda', () => 
 });
 
 test('custo por teste vai no registro, com reserva própria', () => {
-  const lock = newChallenge('a', 'Baú', 'arrombar');
+  const lock = pinned('a', 'Baú', 'arrombar');
   assert.deepEqual(createChallengeTestFlag({ challenge: lock, actorId: 'a' }).custo, {
     pv: 1,
     estado: 'pendente',
     aplicado: null,
     zerou: false,
   });
-  assert.equal(createChallengeTestFlag({ challenge: newChallenge('x'), actorId: 'a' }).custo, null);
+  assert.equal(createChallengeTestFlag({ challenge: pinned('x'), actorId: 'a' }).custo, null);
 });
 
 test('queda: dano igual aos pontos acumulados, e os pontos zeram', () => {
-  let climb = addParticipants(newChallenge('e', 'Muro', 'escalar'), ['a', 'b']);
+  let climb = addParticipants(pinned('e', 'Muro', 'escalar'), ['a', 'b']);
   climb = typePoints(climb, 'a', '8');
   const fall = applyFall(climb, 'a');
   assert.equal(fall.dano, 8);
@@ -139,7 +145,7 @@ test('perda de PV: nunca abaixo de 0 e avisa quando chega a 0', () => {
 });
 
 test('barra da escalada: falha vira queda com o dano de agora', () => {
-  let climb = addParticipants(newChallenge('e', 'Muro', 'escalar'), ['a']);
+  let climb = addParticipants(pinned('e', 'Muro', 'escalar'), ['a']);
   climb = typePoints(climb, 'a', '7');
   const flag = createChallengeTestFlag({ challenge: climb, actorId: 'a', abordagem: 'rapida' });
   const viewer = { canApply: true, claimable: true, busy: false, challenge: climb };
@@ -157,7 +163,7 @@ test('barra da escalada: falha vira queda com o dano de agora', () => {
     true,
   );
   // Teste estendido comum nunca vira queda
-  const plain = createChallengeTestFlag({ challenge: newChallenge('x'), actorId: 'a' });
+  const plain = createChallengeTestFlag({ challenge: pinned('x'), actorId: 'a' });
   assert.equal(challengeBarView(plain, result({ total: 2 }), viewer).queda, false);
 });
 
@@ -237,7 +243,7 @@ test('janela pré-teste: sem campo de DT, a DT da abordagem', () => {
 });
 
 test('barra: queda aplicada aparece como queda, e não como pontos', () => {
-  const climb = addParticipants(newChallenge('e', 'Muro', 'escalar'), ['a']);
+  const climb = addParticipants(pinned('e', 'Muro', 'escalar'), ['a']);
   const flag = {
     ...createChallengeTestFlag({ challenge: climb, actorId: 'a' }),
     estado: 'aplicado',

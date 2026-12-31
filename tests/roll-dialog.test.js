@@ -146,7 +146,7 @@ test('selectionToOptions entrega só o que as rolagens aceitam', () => {
     active: ['sorrateiro'],
     controlFear: true,
     embraceFear: false,
-    dt: 7,
+    dt: 10,
   });
 });
 
@@ -237,13 +237,13 @@ test('nunca passa de 4 dados rolados', () => {
   assert.equal(result.slots.length, 2);
 });
 
-test('DT: padrão 7, editável e validada', () => {
-  assert.equal(evaluateSelection(base()).dt, 7);
-  assert.equal(evaluateSelection(base({ dt: 10 })).dt, 10);
+test('DT: padrão 10, editável e validada', () => {
+  assert.equal(evaluateSelection(base()).dt, 10);
+  assert.equal(evaluateSelection(base({ dt: 7 })).dt, 7);
   assert.equal(evaluateSelection(base(), { ...emptySelection(), dt: 13 }).dt, 13);
-  assert.equal(evaluateSelection(base(), { ...emptySelection(), dt: 'abc' }).dt, 7);
-  assert.equal(normalizeDt(0), 7);
-  assert.equal(normalizeDt(-3, 10), 10);
+  assert.equal(evaluateSelection(base(), { ...emptySelection(), dt: 'abc' }).dt, 10);
+  assert.equal(normalizeDt(0), 10);
+  assert.equal(normalizeDt(-3, 7), 7);
   assert.equal(normalizeDt(250), 99);
   assert.equal(normalizeDt('12'), 12);
 });

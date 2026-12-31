@@ -135,7 +135,8 @@
           "penalidade": "{nome}: −{valor} passo",
           "municao": "Usar {nome}: +{passos} passo, +{dano} dano",
           "MunicaoRestam": "restam {n}"
-        }
+        },
+        "DTDica": "7 fácil · 10 médio · 13 difícil · 16 muito difícil · 20 extraordinária · 25 lendária · 30 sobrenatural"
       },
       "Usou": "Usou",
       "UsouReserva": "Dados bônus ({dados})",

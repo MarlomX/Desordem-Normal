@@ -119,7 +119,7 @@ export function stealthView(stealth) {
     rodadaAtual: stealth.system.rodadaAtual,
     // Distrair: usos na cena (de qualquer personagem) e a DT do próximo uso
     distrairUsos: normalizeUses(stealth.system.distrairUsos),
-    distrairDt: stealthActionDt(stealth.system.distrairUsos),
+    distrairDt: stealthActionDt('distrair', stealth.system.distrairUsos),
     participantes: withAttention(
       stealth.combatants.map((combatant) => participantView(stealth, combatant)),
     ),
@@ -164,7 +164,7 @@ export function stealthCardFor(actor) {
     // Aba Condição: usos de esconder-se (o dono e o mestre ajustam à mão) e a DT do próximo uso
     combatantId: combatant.id,
     esconderUsos: normalizeUses(combatant.system.esconderUsos),
-    esconderDt: stealthActionDt(combatant.system.esconderUsos),
+    esconderDt: stealthActionDt('esconder', combatant.system.esconderUsos),
     podeAjustar: Boolean(combatant.actor?.isOwner),
   };
 }

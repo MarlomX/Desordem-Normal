@@ -144,7 +144,7 @@ test('compêndio de efeitos: as fontes gravadas são as que o código monta', as
   }
 });
 
-test('compêndio de efeitos: 28 efeitos em 5 pastas, ids, nomes e chaves únicos', () => {
+test('compêndio de efeitos: 29 efeitos em 5 pastas, ids, nomes e chaves únicos', () => {
   assert.deepEqual(effectFolders.map(({ doc }) => doc.name).sort(), [
     'Condições de combate',
     'Falha crítica',

@@ -4,6 +4,7 @@
  * No cartão de ataque, quem tem o Assumir ataque pronto pode assumi-lo até o dano ser aplicado;
  * aí o dano vai para o Guardião, e não para os alvos mirados.
  */
+import { ATTACK_DT } from './opposed-rules.js';
 import { SYSTEM_ID } from '../config.js';
 import { render, postMessage, rollSkill } from './chat.js';
 import { computeDamage, damageBaseValue } from './damage.js';
@@ -110,7 +111,8 @@ export async function attackWithWeapon(actor, weapon, options = {}) {
   // O companheiro animal (v0.27.0) é uma opção da janela pré-teste, como as outras habilidades:
   // quando marcado, entra pelas escolhas (`active`) e a rolagem confere se o dado dele deu 1
   const result = await rollSkill(actor, weaponSkill(system), {
-    dt: 7,
+    // Atacar tem DT própria: não acompanha a DT padrão dos testes comuns
+    dt: ATTACK_DT,
     // Tipo do ataque para os filtros dos dados extras (a janela pré-teste já manda o mesmo)
     testKind: weaponTestKind(system),
     ...options,

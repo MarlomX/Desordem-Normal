@@ -47,7 +47,15 @@ test('opções da janela: só testes estendidos ativos de que o personagem parti
     ],
   };
   assert.deepEqual(challengeTestChoices(data, 'a'), [
-    { id: 'd1', nome: 'Portão', tipo: 'estendido', dt: 9, dtRapida: 8, dtCautelosa: 6, passos: 0 },
+    {
+      id: 'd1',
+      nome: 'Portão',
+      tipo: 'estendido',
+      dt: 9,
+      dtRapida: 13,
+      dtCautelosa: 10,
+      passos: 0,
+    },
   ]);
   assert.deepEqual(challengeTestChoices(data, ''), []);
 });
@@ -74,7 +82,7 @@ test('registro do teste guarda a DT e as regras de soma da hora da rolagem', () 
     custo: null,
   });
   // DT inválida: a do desafio
-  assert.equal(createChallengeTestFlag({ challenge, actorId: 'a', dt: 'x' }).dt, 7);
+  assert.equal(createChallengeTestFlag({ challenge, actorId: 'a', dt: 'x' }).dt, 10);
 });
 
 test('sucesso: crítico passa sempre, falha crítica falha sempre', () => {

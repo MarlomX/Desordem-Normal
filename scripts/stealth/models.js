@@ -35,7 +35,7 @@ export class FurtivoModel extends foundry.abstract.TypeDataModel {
       ),
       // Já registrou dados nesta cena? Separa "ainda não se escondeu" de "encontrado" (0 dados)
       escondeu: new f.BooleanField({ required: true, initial: false }),
-      // Usos de «esconder-se» deste personagem na cena (a DT é 7 + 3 por uso)
+      // Usos de «esconder-se» deste personagem na cena (a DT é 10 + 3 por uso)
       esconderUsos: new f.NumberField({ required: true, integer: true, min: 0, initial: 0 }),
     };
   }

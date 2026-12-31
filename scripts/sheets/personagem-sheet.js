@@ -15,6 +15,7 @@ import { injuryDT, injuryTestOptions } from '../rolls/injury.js';
 import { rollTraumaTest } from '../rolls/mind.js';
 import { traumaDT } from '../rolls/emotional.js';
 import { invokeRelation } from '../rolls/relation-chat.js';
+import { ATTACK_DT } from '../rolls/opposed-rules.js';
 import { attackWithWeapon } from '../rolls/equipment-chat.js';
 import { useItem } from '../rolls/item-use-chat.js';
 import { armorSkillPenalties, weaponSkill } from '../rolls/equipment.js';
@@ -855,6 +856,8 @@ export default class PersonagemSheet extends HandlebarsApplicationMixin(ActorShe
         testKind: weaponTestKind(weapon.system),
         // Os efeitos da arma (dado extra) entram na janela só neste ataque
         weaponId: weapon.id,
+        // A janela abre na DT de ataque, e não na DT padrão dos testes comuns
+        dt: ATTACK_DT,
       },
       (options) => attackWithWeapon(this.document, weapon, options),
     );

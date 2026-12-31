@@ -10,7 +10,14 @@ import { CONTROL_FEAR_COST, EMBRACE_FEAR_COST, FEAR_MIN_DIE, fearStepShift } fro
 import { DEFAULT_DT, MAX_COUNTED, planDice } from './test.js';
 import { breathLimit, normalizeChaseDt } from './chase.js';
 import { STEALTH_TEST_ACTIONS } from './stealth.js';
-import { approachFor, challengeDtFor, sustainReduction, sustainStepMods } from './challenge.js';
+import {
+  DEFAULT_CAREFUL_DT,
+  DEFAULT_FAST_DT,
+  approachFor,
+  challengeDtFor,
+  sustainReduction,
+  sustainStepMods,
+} from './challenge.js';
 
 /** Espaços de dado extra de um teste: o limite de 4 dados rolados menos atributo e perícia. */
 export const EXTRA_SLOTS = BONUS_SLOTS;
@@ -42,7 +49,7 @@ export function normalizeDt(value, fallback = DEFAULT_DT) {
  *   sozinho é o atalho antigo para `recursos.impeto`) e a reserva de dados bônus.
  * @param {number} [input.fearDie=0] Dado de pavor guardado na ficha.
  * @param {boolean} [input.ignoreFear=false] Testes que não sofrem o dado de pavor.
- * @param {number} [input.dt=7] DT padrão do teste.
+ * @param {number} [input.dt=10] DT padrão do teste.
  * @param {boolean} [input.showDt=true] Falso em testes sem DT (por exemplo, a esquiva).
  * @param {{blocked: string|null, folego: number, effortDice: number, dt: number}|null} [input.chase]
  *   Com uma perseguição em andamento: se o teste pode valer como avanço (`blocked` diz por que
@@ -172,8 +179,8 @@ export function buildRollModel({
               nome: entry.nome,
               tipo: entry.tipo ?? 'estendido',
               dt: normalizeDt(entry.dt),
-              dtRapida: normalizeDt(entry.dtRapida, 8),
-              dtCautelosa: normalizeDt(entry.dtCautelosa, 6),
+              dtRapida: normalizeDt(entry.dtRapida, DEFAULT_FAST_DT),
+              dtCautelosa: normalizeDt(entry.dtCautelosa, DEFAULT_CAREFUL_DT),
               // Sustentar: reduções de passo nos dois dados (rodadas já sustentadas)
               passos: Math.max(0, Math.trunc(Number(entry.passos) || 0)),
             })),
@@ -382,7 +389,7 @@ export function evaluateSelection(model, selection = emptySelection(model.dt)) {
   const errors = costShortfall(total, wallet);
 
   // Sem DT no teste de esconderijo (o campo some da janela enquanto a opção está marcada); no
-  // esconder-se e no distrair, a DT é a da ação (7 + 3 por uso), e não a do campo
+  // esconder-se e no distrair, a DT é a da ação (a base da ação + 3 por uso), e não a do campo
   const testDt = action
     ? model.furtiva[action].dt
     : model.showDt && !hide

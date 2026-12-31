@@ -25,6 +25,7 @@ import {
   evaluateSelection,
   selectionToOptions,
 } from './roll-dialog.js';
+import { DEFAULT_DT } from './test.js';
 import { t } from '../shared/i18n.js';
 
 const TEMPLATE = `systems/${SYSTEM_ID}/templates/dialog/pre-teste.hbs`;
@@ -378,7 +379,7 @@ function refresh(form, root, model) {
  * @param {string} [config.attribute] Atributo, se não for o padrão da perícia.
  * @param {number[]} [config.baseExtraDice] Dados extras fixos do teste (dados que entram sempre).
  * @param {boolean} [config.ignoreFear] Testes que não sofrem o dado de pavor.
- * @param {number} [config.dt=7] DT padrão do teste (editável na janela).
+ * @param {number} [config.dt=10] DT padrão do teste (editável na janela).
  * @param {boolean} [config.showDt=true] Falso em testes sem DT (esquiva).
  * @param {boolean} [config.allowNonLethal=false] Oferece "dano não letal" (só no teste de lesão).
  * @param {object|null} [config.chase] Com perseguição em andamento, os dados do participante para
@@ -405,7 +406,7 @@ export async function askRollChoices(
     attribute,
     baseExtraDice = [],
     ignoreFear = false,
-    dt = 7,
+    dt = DEFAULT_DT,
     showDt = true,
     allowNonLethal = false,
     chase = null,

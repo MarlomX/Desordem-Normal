@@ -26,10 +26,14 @@ import {
 // ---------------------------------------------------------------------------------------------
 
 test('DT das ações: 7, depois +3 a cada uso', () => {
-  assert.equal(stealthActionDt(0), 7);
-  assert.equal(stealthActionDt(1), 10);
-  assert.equal(stealthActionDt(2), 13);
-  assert.equal(stealthActionDt(undefined), 7);
+  assert.deepEqual(
+    [0, 1, 2, undefined].map((uses) => stealthActionDt('esconder', uses)),
+    [10, 13, 16, 10],
+  );
+  assert.deepEqual(
+    [0, 1, 2].map((uses) => stealthActionDt('distrair', uses)),
+    [7, 10, 13],
+  );
   assert.equal(normalizeUses(-2), 0);
   assert.equal(normalizeUses('3'), 3);
   assert.equal(normalizeUses(999), STEALTH_MAX_USES);
@@ -54,7 +58,7 @@ test('a vaga da janela: teste de esconderijo antes, esconder-se depois; distrair
 
   const after = stealthOptions({ ...base, escondeu: true, esconderUsos: 1, distrairUsos: 2 });
   assert.equal(after.teste, false);
-  assert.deepEqual(after.esconder, { dt: 10 });
+  assert.deepEqual(after.esconder, { dt: 13 });
   assert.equal(after.distrair.dt, 13);
 
   // Sem ninguém para receber o dado, o distrair não aparece

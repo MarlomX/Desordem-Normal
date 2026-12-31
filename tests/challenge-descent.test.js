@@ -24,6 +24,12 @@ import {
   updateChallengeField,
 } from '../scripts/rolls/challenge.js';
 
+/**
+ * Desafio com DTs fixas (7, rápida 8, cautelosa 6): os totais destes testes foram pensados para
+ * elas, e não dependem da DT padrão dos desafios novos.
+ */
+const pinned = (...args) => ({ ...newChallenge(...args), dt: 7, dtRapida: 8, dtCautelosa: 6 });
+
 const result = (overrides = {}) => ({
   total: 9,
   highRoll: 6,
@@ -37,7 +43,7 @@ const actorInfo = (id) => ({ name: id.toUpperCase() });
 
 /** Descida de 10 com o personagem `a` (já desceu `pontos`). */
 const descent = (pontos = 0, extra = {}) => {
-  let climb = addParticipants(newChallenge('d', 'Poço', 'escalar'), ['a']);
+  let climb = addParticipants(pinned('d', 'Poço', 'escalar'), ['a']);
   climb = updateChallengeField(climb, 'sentido', 'descer');
   climb = { ...climb, ...extra };
   return typePoints(climb, 'a', String(pontos));
@@ -45,7 +51,7 @@ const descent = (pontos = 0, extra = {}) => {
 
 test('sentido: escalar sobe por padrão; só a escalada aceita «descer»', () => {
   assert.deepEqual(CLIMB_DIRECTIONS, ['subir', 'descer']);
-  const climb = newChallenge('e', 'Muro', 'escalar');
+  const climb = pinned('e', 'Muro', 'escalar');
   assert.equal(climb.sentido, 'subir');
   // Desafio antigo, sem o campo: sobe; valor estranho: sobe
   assert.equal(normalizeChallenge({ id: 'v', tipo: 'escalar' }).sentido, 'subir');
@@ -55,8 +61,8 @@ test('sentido: escalar sobe por padrão; só a escalada aceita «descer»', () =
     'descer',
   );
   // Outros tipos não têm sentido
-  assert.equal('sentido' in newChallenge('x'), false);
-  assert.equal(updateChallengeField(newChallenge('x'), 'sentido', 'descer').sentido, undefined);
+  assert.equal('sentido' in pinned('x'), false);
+  assert.equal(updateChallengeField(pinned('x'), 'sentido', 'descer').sentido, undefined);
   assert.equal(updateChallengeField(climb, 'sentido', 'lado').sentido, 'subir');
   assert.equal(isDescent(updateChallengeField(climb, 'sentido', 'descer')), true);
   assert.equal(isDescent(climb), false);
@@ -80,7 +86,7 @@ test('o número mostrado: altura na descida; quanto desceu com a PA escondida', 
   assert.equal(shownPoints(hidden, 4, { isGM: true }), 6);
   assert.equal(unitKey(hidden, { isGM: true }), 'descer');
   // Subindo, nada muda
-  const up = newChallenge('e', 'Muro', 'escalar');
+  const up = pinned('e', 'Muro', 'escalar');
   assert.equal(shownPoints(up, 4, { isGM: false }), 4);
   assert.equal(unitKey(up, { isGM: false }), 'escalar');
 });
@@ -119,7 +125,7 @@ test('mestre digita e ajusta a altura; o progresso guardado acompanha', () => {
   assert.equal(down.participantes[0].pontos, 1);
   assert.equal(adjustShownPoints(down, 'a', 1).participantes[0].pontos, 0);
   // Subindo, digitar e −/+ são os pontos de sempre
-  const up = addParticipants(newChallenge('e', 'Muro', 'escalar'), ['a']);
+  const up = addParticipants(pinned('e', 'Muro', 'escalar'), ['a']);
   assert.equal(typeShownPoints(up, 'a', '6').participantes[0].pontos, 6);
   assert.equal(adjustShownPoints(up, 'a', 1).participantes[0].pontos, 1);
 });
@@ -132,13 +138,13 @@ test('passar desce: o ganho soma ao progresso e a altura diminui', () => {
   assert.equal(climbHeight(next, next.participantes[0].pontos), 6);
   // Subindo, o registro guarda «subir»
   const up = createChallengeTestFlag({
-    challenge: newChallenge('e', 'Muro', 'escalar'),
+    challenge: pinned('e', 'Muro', 'escalar'),
     actorId: 'a',
   });
   assert.equal(up.sentido, 'subir');
   // Outros tipos não levam sentido
   assert.equal(
-    createChallengeTestFlag({ challenge: newChallenge('x'), actorId: 'a' }).sentido,
+    createChallengeTestFlag({ challenge: pinned('x'), actorId: 'a' }).sentido,
     undefined,
   );
 });

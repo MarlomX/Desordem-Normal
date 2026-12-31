@@ -8,6 +8,7 @@
  */
 import { SYSTEM_ID, ATRIBUTOS, PERICIAS, skillNameKey, scenarioSkills } from '../config.js';
 import { rollSkill, rollExtraSkill, testDicePreview } from '../rolls/chat.js';
+import { ATTACK_DT } from '../rolls/opposed-rules.js';
 import { attackWithWeapon } from '../rolls/equipment-chat.js';
 import { useAbilityEffect } from '../rolls/abilities-chat.js';
 import { endCreatureScene } from '../rolls/scene-macro.js';
@@ -430,6 +431,8 @@ export default class CriaturaSheet extends HandlebarsApplicationMixin(ActorSheet
         testKind: weaponTestKind(weapon.system),
         // Os efeitos da arma (dado extra) entram na janela só neste ataque
         weaponId: weapon.id,
+        // A janela abre na DT de ataque, e não na DT padrão dos testes comuns
+        dt: ATTACK_DT,
       },
       (options) => attackWithWeapon(this.document, weapon, options),
     );

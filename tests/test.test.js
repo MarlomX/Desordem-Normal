@@ -4,15 +4,15 @@ import assert from 'node:assert/strict';
 import { resolveTest, planDice } from '../scripts/rolls/test.js';
 import { fixedRng } from './helpers.js';
 
-test('soma atributo e perícia e compara com a DT padrão 7', () => {
-  const r = resolveTest({ attrDie: 6, skillDie: 8, rng: fixedRng([4, 5]) });
-  assert.equal(r.total, 9);
-  assert.equal(r.dt, 7);
+test('soma atributo e perícia e compara com a DT padrão 10', () => {
+  const r = resolveTest({ attrDie: 6, skillDie: 8, rng: fixedRng([4, 6]) });
+  assert.equal(r.total, 10);
+  assert.equal(r.dt, 10);
   assert.equal(r.success, true);
 });
 
 test('igual à DT é sucesso', () => {
-  const r = resolveTest({ attrDie: 6, skillDie: 6, rng: fixedRng([3, 4]) });
+  const r = resolveTest({ attrDie: 6, skillDie: 6, dt: 7, rng: fixedRng([3, 4]) });
   assert.equal(r.total, 7);
   assert.equal(r.success, true);
 });
@@ -160,14 +160,20 @@ test('resolveTest com valores pré-rolados dá o mesmo resultado que o plano', (
   );
 });
 test('modificador fixo soma ao total, mas não muda RA, RB nem críticos', () => {
-  const r = resolveTest({ attrDie: 6, skillDie: 8, modifier: -2, rng: fixedRng([4, 5]) });
+  const r = resolveTest({ attrDie: 6, skillDie: 8, modifier: -2, dt: 7, rng: fixedRng([4, 5]) });
   assert.equal(r.total, 7);
   assert.equal(r.modifier, -2);
   assert.equal(r.highRoll, 5);
   assert.equal(r.lowRoll, 4);
   assert.equal(r.success, true);
 
-  const falha = resolveTest({ attrDie: 6, skillDie: 8, modifier: -3, rng: fixedRng([4, 5]) });
+  const falha = resolveTest({
+    attrDie: 6,
+    skillDie: 8,
+    modifier: -3,
+    dt: 7,
+    rng: fixedRng([4, 5]),
+  });
   assert.equal(falha.success, false);
 
   const critico = resolveTest({

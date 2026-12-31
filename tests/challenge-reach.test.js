@@ -24,6 +24,12 @@ import {
 } from '../scripts/rolls/challenge.js';
 import { buildRollModel, emptySelection, evaluateSelection } from '../scripts/rolls/roll-dialog.js';
 
+/**
+ * Desafio com DTs fixas (7, rápida 8, cautelosa 6): os totais destes testes foram pensados para
+ * elas, e não dependem da DT padrão dos desafios novos.
+ */
+const pinned = (...args) => ({ ...newChallenge(...args), dt: 7, dtRapida: 8, dtCautelosa: 6 });
+
 const result = (overrides = {}) => ({
   total: 9,
   highRoll: 6,
@@ -38,18 +44,18 @@ const actorInfo = () => ({ name: 'Ana' });
 
 test('alcançar: PA fixa em 2, individual, arriscada com DT +3', () => {
   const reach = newChallenge('r', 'Viga', 'alcancar');
-  assert.deepEqual([reach.pa, reach.modo, reach.dt], [2, 'individual', 7]);
+  assert.deepEqual([reach.pa, reach.modo, reach.dt], [2, 'individual', 10]);
   assert.equal(updateChallengeField(reach, 'pa', '10').pa, 2);
   assert.equal(updateChallengeField(reach, 'modo', 'grupo').modo, 'individual');
   assert.equal(normalizeChallenge({ ...reach, pa: 50 }).pa, 2);
-  assert.equal(challengeDtFor(reach, 'segura'), 7);
-  assert.equal(challengeDtFor(reach, 'arriscada'), 10);
+  assert.equal(challengeDtFor(reach, 'segura'), 10);
+  assert.equal(challengeDtFor(reach, 'arriscada'), 13);
   assert.equal(challengeDtFor({ ...reach, dt: 39 }, 'arriscada'), 40);
-  assert.equal(challengeView(reach, { isGM: true, actorInfo }).dtArriscada, 10);
+  assert.equal(challengeView(reach, { isGM: true, actorInfo }).dtArriscada, 13);
 });
 
 test('alcançar seguro: cada sucesso é uma ação; falhar dá dano = RB e zera', () => {
-  let reach = addParticipants(newChallenge('r', 'Viga', 'alcancar'), ['a']);
+  let reach = addParticipants(pinned('r', 'Viga', 'alcancar'), ['a']);
   const flag = createChallengeTestFlag({ challenge: reach, actorId: 'a', abordagem: 'segura' });
   assert.deepEqual(
     [flag.abordagem, flag.somaPassar, flag.falha, flag.danoRolagem, flag.zeraAoFalhar, flag.dt],
@@ -71,7 +77,7 @@ test('alcançar seguro: cada sucesso é uma ação; falhar dá dano = RB e zera'
 });
 
 test('alcançar arriscado: um sucesso alcança; falhar dá dano = RA sem mexer no progresso', () => {
-  let reach = typePoints(addParticipants(newChallenge('r', 'Viga', 'alcancar'), ['a']), 'a', '1');
+  let reach = typePoints(addParticipants(pinned('r', 'Viga', 'alcancar'), ['a']), 'a', '1');
   const flag = createChallengeTestFlag({ challenge: reach, actorId: 'a', abordagem: 'arriscada' });
   assert.deepEqual(
     [flag.somaPassar, flag.danoRolagem, flag.zeraAoFalhar, flag.dt],
@@ -90,7 +96,8 @@ test('alcançar arriscado: um sucesso alcança; falhar dá dano = RA sem mexer n
 
 test('sustentar: um participante só, 1 PV para começar', () => {
   let hold = newChallenge('s', 'Rocha', 'sustentar');
-  assert.deepEqual([hold.modo, hold.custoPv, hold.dt], ['individual', 1, 7]);
+  assert.deepEqual([hold.modo, hold.custoPv, hold.dt], ['individual', 1, 10]);
+  hold = { ...hold, dt: 7 };
   hold = addParticipants(hold, ['a', 'b']);
   assert.deepEqual(
     hold.participantes.map((entry) => entry.actorId),
@@ -113,7 +120,7 @@ test('sustentar: um participante só, 1 PV para começar', () => {
 });
 
 test('sustentar: cada rodada sustentada reduz um passo do próximo teste', () => {
-  let hold = addParticipants(newChallenge('s', 'Rocha', 'sustentar'), ['a']);
+  let hold = addParticipants(pinned('s', 'Rocha', 'sustentar'), ['a']);
   const first = createChallengeTestFlag({ challenge: hold, actorId: 'a' });
   assert.deepEqual([first.passos, first.somaPassar, first.falha], [0, 'um', 'soltar']);
   assert.equal(first.custo.pv, 1);
@@ -131,25 +138,22 @@ test('sustentar: cada rodada sustentada reduz um passo do próximo teste', () =>
     [drop.kind, drop.dano, drop.challenge.participantes[0].pontos],
     ['soltar', 0, 0],
   );
-  assert.equal(sustainSteps(newChallenge('x'), 'a'), 0);
+  assert.equal(sustainSteps(pinned('x'), 'a'), 0);
 });
 
 test('falhas: tipos e registros antigos', () => {
   assert.equal(failureKind({ queda: true }), 'queda');
   assert.equal(failureKind({ falha: 'dano' }), 'dano');
   assert.equal(failureKind({}), null);
-  assert.equal(
-    applyChallengeFailure(newChallenge('x'), { falha: null, actorId: 'a' }, failed),
-    null,
-  );
-  const reach = addParticipants(newChallenge('r', 'Viga', 'alcancar'), ['a']);
+  assert.equal(applyChallengeFailure(pinned('x'), { falha: null, actorId: 'a' }, failed), null);
+  const reach = addParticipants(pinned('r', 'Viga', 'alcancar'), ['a']);
   const flag = createChallengeTestFlag({ challenge: reach, actorId: 'a' });
   assert.equal(applyChallengeFailure({ ...reach, ativo: false }, flag, failed), null);
   assert.equal(applyChallengeFailure(reach, { ...flag, actorId: 'fora' }, failed), null);
 });
 
 test('barra: dano do alcançar vem da rolagem; sustentar solta sem dano', () => {
-  const reach = addParticipants(newChallenge('r', 'Viga', 'alcancar'), ['a']);
+  const reach = addParticipants(pinned('r', 'Viga', 'alcancar'), ['a']);
   const viewer = { canApply: true, claimable: true, busy: false, challenge: reach };
   const safe = createChallengeTestFlag({ challenge: reach, actorId: 'a', abordagem: 'segura' });
   let view = challengeBarView(safe, failed, viewer);
@@ -159,7 +163,7 @@ test('barra: dano do alcançar vem da rolagem; sustentar solta sem dano', () => 
   assert.deepEqual([view.dano, view.zera], [3, false]);
   assert.equal(challengeBarView(risky, result({ total: 12 }), viewer).falha, null);
 
-  const hold = addParticipants(newChallenge('s', 'Rocha', 'sustentar'), ['a']);
+  const hold = addParticipants(pinned('s', 'Rocha', 'sustentar'), ['a']);
   const flag = createChallengeTestFlag({ challenge: hold, actorId: 'a' });
   view = challengeBarView(flag, failed, { ...viewer, challenge: hold });
   assert.deepEqual([view.falha, view.dano], ['soltar', 0]);
@@ -178,8 +182,8 @@ test('barra: dano do alcançar vem da rolagem; sustentar solta sem dano', () => 
 test('ficha: sustentar sem PA; alcançar com 2', () => {
   const data = {
     desafios: [
-      typePoints(addParticipants(newChallenge('s', 'Rocha', 'sustentar'), ['a']), 'a', '3'),
-      typePoints(addParticipants(newChallenge('r', 'Viga', 'alcancar'), ['a']), 'a', '2'),
+      typePoints(addParticipants(pinned('s', 'Rocha', 'sustentar'), ['a']), 'a', '3'),
+      typePoints(addParticipants(pinned('r', 'Viga', 'alcancar'), ['a']), 'a', '2'),
     ],
   };
   const [hold, reach] = sheetChallenges(data, 'a', { isGM: false });

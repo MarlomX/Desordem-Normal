@@ -13,7 +13,7 @@ import { fixedRng } from './helpers.js';
 const run = (opts, values) => resolveTest({ ...opts, rng: fixedRng(values) });
 
 test('resultados comuns viram sucesso e falha', () => {
-  const ok = buildChatContext(run({ attrDie: 6, skillDie: 6 }, [4, 4]));
+  const ok = buildChatContext(run({ attrDie: 6, skillDie: 6, dt: 7 }, [4, 4]));
   assert.equal(ok.outcomeKey, 'DESORDEM.Teste.Sucesso');
   assert.equal(ok.outcomeClass, 'sucesso');
 

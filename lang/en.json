@@ -135,7 +135,8 @@
           "penalidade": "{nome}: −{valor} step",
           "municao": "Use {nome}: +{passos} step, +{dano} damage",
           "MunicaoRestam": "{n} left"
-        }
+        },
+        "DTDica": "7 easy · 10 medium · 13 hard · 16 very hard · 20 extraordinary · 25 legendary · 30 supernatural"
       },
       "Usou": "Used",
       "UsouReserva": "Bonus dice ({dados})",

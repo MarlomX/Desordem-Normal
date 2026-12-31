@@ -535,15 +535,18 @@ export function resolveSearchTarget(flag, combatantId, { perdeu, restam, resulta
 // ---------------------------------------------------------------------------------------------
 // Esconder-se e distrair (0.17.6)
 //
-// Os dois são testes com DT (7, mais 3 a cada uso). O contador do esconder-se é de cada
+// Os dois são testes com DT (esconder-se 10 e distrair 7, mais 3 a cada uso). O contador do esconder-se é de cada
 // personagem; o do distrair é da cena (qualquer personagem conta). O contador sobe ao ROLAR,
 // passando ou não. Se passar, um dos dados rolados vira dado de esconderijo: de quem rolou
 // (esconder-se) ou de quem foi escolhido antes de rolar (distrair: o próprio ou um aliado,
 // escondido ou encontrado). Vão como rolagem privada e sofrem o dado de pavor normalmente.
 // ---------------------------------------------------------------------------------------------
 
-/** DT base das ações especiais e quanto ela sobe a cada uso. */
-export const STEALTH_ACTION_DT = 7;
+/**
+ * DT base de cada ação especial e quanto ela sobe a cada uso. O distrair continua em 7 até a
+ * revisão dos desafios (no Gamma ele é um teste oposto).
+ */
+export const STEALTH_ACTION_DT = Object.freeze({ esconder: 10, distrair: 7 });
 export const STEALTH_ACTION_STEP = 3;
 
 /** Teto técnico dos contadores de uso. */
@@ -559,9 +562,9 @@ export function normalizeUses(value) {
   return Math.min(n, STEALTH_MAX_USES);
 }
 
-/** DT da próxima vez que a ação for usada: 7, 10, 13... */
-export function stealthActionDt(uses) {
-  return STEALTH_ACTION_DT + STEALTH_ACTION_STEP * normalizeUses(uses);
+/** DT da próxima vez que a ação for usada: esconder-se 10, 13, 16...; distrair 7, 10, 13... */
+export function stealthActionDt(action, uses) {
+  return STEALTH_ACTION_DT[action] + STEALTH_ACTION_STEP * normalizeUses(uses);
 }
 
 /**
@@ -585,8 +588,10 @@ export function stealthOptions({
   if (!ativa || !isParticipant || !isOwner) return null;
   return {
     teste: !escondeu,
-    esconder: escondeu ? { dt: stealthActionDt(esconderUsos) } : null,
-    distrair: recipients.length ? { dt: stealthActionDt(distrairUsos), recipients } : null,
+    esconder: escondeu ? { dt: stealthActionDt('esconder', esconderUsos) } : null,
+    distrair: recipients.length
+      ? { dt: stealthActionDt('distrair', distrairUsos), recipients }
+      : null,
   };
 }
 

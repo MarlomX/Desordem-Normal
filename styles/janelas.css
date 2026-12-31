@@ -97,6 +97,12 @@
   letter-spacing: 0.1em;
 }
 
+/* Quadro curto das dificuldades, abaixo do campo de DT */
+.desordem-pre__dt-dica {
+  font-size: 0.75em;
+  opacity: 0.8;
+}
+
 .desordem-pre__dt input {
   width: 3.6em;
   height: 1.8em;

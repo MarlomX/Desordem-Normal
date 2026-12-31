@@ -93,9 +93,10 @@ export const MAX_DT = 40;
 
 /** Valores padrão de um desafio novo. */
 export const DEFAULT_TARGET = 10;
-export const DEFAULT_DT = 7;
-export const DEFAULT_FAST_DT = 8;
-export const DEFAULT_CAREFUL_DT = 6;
+export const DEFAULT_DT = 10;
+/** Escalar: a forma cautelosa usa a DT da superfície e a rápida, essa DT +3. */
+export const DEFAULT_FAST_DT = 13;
+export const DEFAULT_CAREFUL_DT = 10;
 
 /** Custo por teste em PV (0 = sem custo), cobrado por botão no cartão do teste. */
 export const MAX_COST = 20;
@@ -222,9 +223,9 @@ const TYPE_PRESETS = {
 };
 
 /**
- * Um desafio novo com os padrões do tipo. Teste estendido: PA 10, DT 7, individual, RA ao passar.
- * Arrombar: o mesmo, com 1 PV por teste. Escalar: PA 10, rápida DT 8 e cautelosa DT 6.
- * Alcançar: DT 7 (a arriscada, 10). Sustentar: DT 7 e 1 PV para começar. Equilíbrio: 3 rodadas
+ * Um desafio novo com os padrões do tipo. Teste estendido: PA 10, DT 10, individual, RA ao passar.
+ * Arrombar: o mesmo, com 1 PV por teste. Escalar: PA 10, rápida DT 13 e cautelosa DT 10.
+ * Alcançar: DT 10 (a arriscada, 13). Sustentar: DT 10 e 1 PV para começar. Equilíbrio: 3 rodadas
  * para atravessar.
  */
 export function newChallenge(id, nome, tipo = 'estendido') {
