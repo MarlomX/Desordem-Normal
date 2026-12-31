@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitouhDhjgYC",
+  "_key": "!items!dnEfeitouhDhjgYC",
+  "name": "Influenciado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Vê com bons olhos o que a fonte da condição diz e faz; a sua disposição com ela melhora duas categorias.",
+    "duracao": "cena",
+    "chave": "cond:influenciado",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 2100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

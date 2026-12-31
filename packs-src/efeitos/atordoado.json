@@ -5,14 +5,14 @@
   "type": "efeito",
   "img": "icons/svg/falling.svg",
   "system": {
-    "descricao": "Consciente, mas não pode agir; o mestre pode permitir ações instintivas ou livres.",
-    "duracao": "manual",
+    "descricao": "Não pode fazer ações.",
+    "duracao": "cena",
     "chave": "cond:atordoado",
     "efeitos": []
   },
   "effects": [],
   "folder": "dnPastaEfeito001",
-  "sort": 400000,
+  "sort": 300000,
   "ownership": {
     "default": 0
   },

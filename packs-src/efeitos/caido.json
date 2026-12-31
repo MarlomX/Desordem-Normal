@@ -5,26 +5,26 @@
   "type": "efeito",
   "img": "icons/svg/falling.svg",
   "system": {
-    "descricao": "−1 passo nos testes de Físico. Ataques corpo a corpo contra você ganham +1 passo; ataques à distância contra você têm DT +3.",
-    "duracao": "manual",
+    "descricao": "−1 passo nos ataques corpo a corpo (e em outros testes que o mestre achar prejudicados). Ataques corpo a corpo contra você ganham +1 passo.",
+    "duracao": "cena",
     "chave": "cond:caido",
     "efeitos": [
       {
         "id": "m0",
         "tipo": "passo",
         "params": {
-          "alvo": "atributo",
-          "atributo": "fisico",
+          "alvo": "pericias",
+          "atributo": "todos",
           "pericia": "",
           "passos": -1,
-          "teste": "qualquer"
+          "teste": "ataqueCorpo"
         }
       }
     ]
   },
   "effects": [],
   "folder": "dnPastaEfeito001",
-  "sort": 100000,
+  "sort": 400000,
   "ownership": {
     "default": 0
   },

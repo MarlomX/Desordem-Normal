@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitol446gqOW",
+  "_key": "!items!dnEfeitol446gqOW",
+  "name": "Indefeso",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Ataques contra você recebem +d10.",
+    "duracao": "cena",
+    "chave": "cond:indefeso",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 2000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

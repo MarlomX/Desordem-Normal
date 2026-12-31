@@ -95,7 +95,7 @@ export function sceneResources(entries, values) {
 export function canPay(cost, wallet) {
   const { tipo, valor, recurso } = normalizeCost(cost);
   if (tipo === 'nenhum' || valor === 0) return true;
-  if (tipo === 'pd') return wallet.pd >= valor;
+  if (tipo === 'pd') return wallet.pd >= valor + (wallet.pdExtra ?? 0);
   if (tipo === 'pv') return wallet.pv >= valor;
   return (wallet.recursos?.[recurso] ?? 0) >= valor;
 }
@@ -107,7 +107,9 @@ export function canPay(cost, wallet) {
 export function payUpdates(cost, wallet) {
   const { tipo, valor, recurso } = normalizeCost(cost);
   if (tipo === 'nenhum' || valor === 0) return {};
-  if (tipo === 'pd') return { 'system.pd.value': Math.max(0, wallet.pd - valor) };
+  if (tipo === 'pd') {
+    return { 'system.pd.value': Math.max(0, wallet.pd - valor - (wallet.pdExtra ?? 0)) };
+  }
   if (tipo === 'pv') return { 'system.pv.value': Math.max(0, wallet.pv - valor) };
   const current = wallet.recursos?.[recurso] ?? 0;
   return { [`system.recursosHab.${recurso}`]: Math.max(0, current - valor) };

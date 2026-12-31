@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeitoLCebJPNn",
+  "_key": "!items!dnEfeitoLCebJPNn",
+  "name": "Distraído",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Não pode fazer ações e sofre −2 passos em Percepção. Acaba com uma ação hostil contra você, se a distração sumir de vista ou se alguém gastar uma ação para sacudir você.",
+    "duracao": "cena",
+    "chave": "cond:distraido",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "percepcao",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

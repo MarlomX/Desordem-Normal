@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeitof5Y7tjvY",
+  "_key": "!items!dnEfeitof5Y7tjvY",
+  "name": "Enfraquecido (Físico)",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "O Físico cai um passo. Se for enfraquecido de novo, fica debilitado.",
+    "duracao": "cena",
+    "chave": "cond:enfraquecidoFisico",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "atributo",
+          "atributo": "fisico",
+          "pericia": "",
+          "passos": -1,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

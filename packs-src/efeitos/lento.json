@@ -1,0 +1,54 @@
+{
+  "_id": "dnEfeito6EykChMJ",
+  "_key": "!items!dnEfeito6EykChMJ",
+  "name": "Lento",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "−2 passos em Acrobacia, Atletismo e Luta.",
+    "duracao": "cena",
+    "chave": "cond:lento",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "acrobacia",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      },
+      {
+        "id": "m1",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "atletismo",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      },
+      {
+        "id": "m2",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "luta",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 2300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

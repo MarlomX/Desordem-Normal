@@ -440,9 +440,24 @@ export function conditionModifier(effects, { attrKey = '', skillKey = '' } = {})
   }, 0);
 }
 
-/** Quanto cada dano emocional aumenta (soma dos `danoEmocionalExtra`, como o estresse). */
+/**
+ * Quanto cada perda de PD aumenta (`perdaPDExtra`, o alquebrado): vale o maior, porque duas
+ * cópias da mesma condição não se acumulam.
+ */
+export function pdLossExtra(effects) {
+  return entriesOfType(effects, 'perdaPDExtra').reduce(
+    (max, e) => Math.max(max, e.params.extra),
+    0,
+  );
+}
+
+/**
+ * Quanto cada dano emocional aumenta: a soma dos `danoEmocionalExtra` (como o estresse) mais o
+ * que vale para qualquer perda de PD (o alquebrado).
+ */
 export function emotionalExtra(effects) {
-  return entriesOfType(effects, 'danoEmocionalExtra').reduce((sum, e) => sum + e.params.extra, 0);
+  const damage = entriesOfType(effects, 'danoEmocionalExtra');
+  return damage.reduce((sum, e) => sum + e.params.extra, 0) + pdLossExtra(effects);
 }
 
 /**

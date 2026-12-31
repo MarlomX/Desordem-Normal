@@ -3,7 +3,13 @@
  * controlar ou abraçar o pavor), com custos e uma prévia dos dados. Lógica pura, sem Foundry.
  */
 import { DEFENSE_BONUS_DIE } from './abilities.js';
-import { DIE_SIDES, addCostBags, costShortfall, emptyCostBag } from './ability-effects.js';
+import {
+  DIE_SIDES,
+  addCostBags,
+  costShortfall,
+  emptyCostBag,
+  withPdExtra,
+} from './ability-effects.js';
 import { NON_LETHAL_BONUS_DIE } from './injury.js';
 import { BONUS_SLOTS, bonusDice, normalizeBonus } from './bonus.js';
 import { CONTROL_FEAR_COST, EMBRACE_FEAR_COST, FEAR_MIN_DIE, fearStepShift } from './fear.js';
@@ -84,14 +90,17 @@ export function buildRollModel({
   const wallet = walletFrom(resources);
   // Dados extras dos efeitos (ímpeto, furtividade...): cada um com o seu custo (PD, PV, recurso)
   const options = diceOptions ?? [];
+  const pdExtra = resources?.pdExtra ?? 0;
   for (const option of options) {
+    // Alquebrado: o custo mostrado e cobrado já leva o PD a mais
+    const cost = withPdExtra(option.cost, pdExtra);
     // Indisponível por um motivo próprio da opção ('ferido': o companheiro animal ferido) ou pelo
     // primeiro saldo que não dá: 'pd', 'pv' ou a chave do recurso
-    const reason = option.unavailable ?? costShortfall(option.cost, wallet)[0] ?? null;
+    const reason = option.unavailable ?? costShortfall(cost, wallet)[0] ?? null;
     abilities.push({
       key: option.key,
       die: option.die,
-      cost: option.cost,
+      cost,
       available: reason === null,
       reason,
       ...(option.itemName ? { itemName: option.itemName } : {}),
@@ -134,8 +143,8 @@ export function buildRollModel({
           die: fearDie,
           controlPossible: fearDie > FEAR_MIN_DIE,
           controlledDie: fearDie > FEAR_MIN_DIE ? fearStepShift(fearDie, -1) : fearDie,
-          controlCost: CONTROL_FEAR_COST,
-          embraceCost: EMBRACE_FEAR_COST,
+          controlCost: CONTROL_FEAR_COST + pdExtra,
+          embraceCost: EMBRACE_FEAR_COST + pdExtra,
         }
       : null;
   const avanco = chase

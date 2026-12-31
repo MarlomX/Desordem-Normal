@@ -3,6 +3,7 @@
  * ability-effects.js. Só lê o ator (e `game.combat`, para o limite por rodada); quem grava é
  * quem chama.
  */
+import { pdLossExtra } from './effects.js';
 import {
   canPay,
   collectEffects,
@@ -120,6 +121,8 @@ export function rerollActors(speaker) {
 export function walletOf(actor, entries = actorEffects(actor)) {
   return {
     pd: actor?.system?.pd?.value ?? 0,
+    // Alquebrado: PD a mais em cada gasto
+    pdExtra: pdLossExtra(actor?.system?.efeitos),
     pv: actor?.system?.pv?.value ?? 0,
     recursos: actorResources(actor, entries).values,
   };

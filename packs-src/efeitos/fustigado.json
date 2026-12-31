@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitolkFgNIjF",
+  "_key": "!items!dnEfeitolkFgNIjF",
+  "name": "Fustigado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Dano que se repete (veneno, fogo, ácido): no fim de cada rodada, sofre 1d6 de dano, ou o que a fonte definir.",
+    "duracao": "cena",
+    "chave": "cond:fustigado",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

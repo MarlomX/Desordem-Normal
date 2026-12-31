@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeitoaYDlQoNl",
+  "_key": "!items!dnEfeitoaYDlQoNl",
+  "name": "Debilitado (Físico)",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "O Físico cai dois passos.",
+    "duracao": "cena",
+    "chave": "cond:debilitadoFisico",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "atributo",
+          "atributo": "fisico",
+          "pericia": "",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

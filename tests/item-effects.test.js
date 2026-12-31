@@ -126,6 +126,7 @@ test('itemEffectTypes: habilidade aceita todos menos os de equipamento; cada equ
     'passo',
     'modificador',
     'danoEmocionalExtra',
+    'perdaPDExtra',
     'reducaoMaximo',
   ]);
   assert.deepEqual(itemEffectTypes('arma'), [

@@ -1,0 +1,65 @@
+{
+  "_id": "dnEfeitokHAjYBsY",
+  "_key": "!items!dnEfeitokHAjYBsY",
+  "name": "Cego",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "−2 passos em ataques, Acrobacia, Atletismo e Percepção; o mestre pode aplicar o mesmo a outros testes que dependam de visão.",
+    "duracao": "cena",
+    "chave": "cond:cego",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericias",
+          "atributo": "todos",
+          "pericia": "",
+          "passos": -2,
+          "teste": "ataque"
+        }
+      },
+      {
+        "id": "m1",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "acrobacia",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      },
+      {
+        "id": "m2",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "atletismo",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      },
+      {
+        "id": "m3",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "percepcao",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

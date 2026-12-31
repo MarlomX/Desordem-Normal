@@ -324,14 +324,14 @@ test('efeitos prontos: mecânica e duração das condições e da falha crítica
     'cond',
     COMBAT_CONDITIONS.find((e) => e.key === 'caido'),
   );
-  assert.equal(caido.duracao, 'manual');
+  assert.equal(caido.duracao, 'cena');
   assert.equal(caido.origem, '');
   assert.deepEqual(caido.efeitos[0].params, {
-    alvo: 'atributo',
-    atributo: 'fisico',
+    alvo: 'pericias',
+    atributo: 'todos',
     pericia: '',
     passos: -1,
-    teste: 'qualquer',
+    teste: 'ataqueCorpo',
   });
   const agarrado = tableEffect(
     'cond',

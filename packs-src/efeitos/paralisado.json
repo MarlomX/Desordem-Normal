@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitoxhusOPu5",
+  "_key": "!items!dnEfeitoxhusOPu5",
+  "name": "Paralisado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Fica indefeso e só pode fazer ações puramente mentais.",
+    "duracao": "cena",
+    "chave": "cond:paralisado",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 2500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

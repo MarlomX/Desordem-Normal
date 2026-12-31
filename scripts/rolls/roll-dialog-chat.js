@@ -510,6 +510,7 @@ export async function askRollChoices(
     diceOptions,
     resources: {
       pd: resources.pd,
+      pdExtra: resources.pdExtra,
       pv: actor.system.pv?.value ?? 0,
       recursos: abilityResources.values,
       dadosBonus: actor.system.dadosBonus ?? [],

@@ -407,6 +407,7 @@ export function skillTestOptions(actor, skillKey, attribute, options) {
       control: controlFear,
       embrace: embraceFear,
       pd: resources.pd,
+      pdExtra: resources.pdExtra,
     });
   } catch (error) {
     ui.notifications.warn(game.i18n.localize('DESORDEM.Pavor.PDInsuficiente'));
@@ -429,6 +430,7 @@ export function skillTestOptions(actor, skillKey, attribute, options) {
   });
   const boosts = activeBoosts(active, {
     pd: resources.pd - fear.pdCost,
+    pdExtra: resources.pdExtra,
     pv: system.pv?.value ?? 0,
     recursos: actorRes.values,
     diceOptions,

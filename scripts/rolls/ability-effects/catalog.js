@@ -292,6 +292,11 @@ export const EFFECT_TYPES = Object.freeze({
   danoEmocionalExtra: {
     extra: intField(1, 1, 10),
   },
+  // Efeito da aba Condição: cada perda de PD (dano, custo ou perda) aumenta nesse valor
+  // (alquebrado); vários não se somam, vale o maior
+  perdaPDExtra: {
+    extra: intField(1, 1, 10),
+  },
   // Efeito da aba Condição: o PV ou o PD máximo fica menor enquanto o efeito estiver na ficha
   // (máximo = base − reduções; Laceração Profunda, Chaga da Alma)
   reducaoMaximo: {
@@ -305,6 +310,7 @@ export const CONDITION_ONLY_TYPES = Object.freeze([
   'passo',
   'modificador',
   'danoEmocionalExtra',
+  'perdaPDExtra',
   'reducaoMaximo',
 ]);
 

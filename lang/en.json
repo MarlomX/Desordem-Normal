@@ -1581,7 +1581,8 @@
         "passo": "Step",
         "modificador": "Modifier",
         "danoEmocionalExtra": "Extra emotional damage",
-        "reducaoMaximo": "Maximum reduction"
+        "reducaoMaximo": "Maximum reduction",
+        "perdaPDExtra": "Extra DP loss"
       },
       "Campos": {
         "chave": "Key",
@@ -1713,7 +1714,8 @@
         "reducaoMaximo": "−{reducao} to maximum {recurso}",
         "DePericia": "of {pericia}",
         "ComAtributo": "with {atributo}",
-        "QualquerAtributo": "any attribute"
+        "QualquerAtributo": "any attribute",
+        "perdaPDExtra": "+{extra} DP on every DP loss"
       },
       "Botao": {
         "passoCena": "Scene step{custo}",
@@ -1805,11 +1807,11 @@
     "Condicoes": {
       "caido": {
         "Nome": "Prone",
-        "Descricao": "−1 step on Physical tests. Melee attacks against you get +1 step; ranged attacks against you have DC +3."
+        "Descricao": "−1 step on melee attacks (and on other tests the GM considers hindered). Melee attacks against you get +1 step."
       },
       "agarrado": {
-        "Nome": "Grabbed",
-        "Descricao": "You are immobile and take −1 step on attacks; you can only attack unarmed, with natural weapons or with small weapons. To break free: spend your action and win an opposed maneuver test."
+        "Nome": "Grappled",
+        "Descricao": "Cannot move, takes −1 step on attacks and can only attack unarmed or with small weapons."
       },
       "desequilibrado": {
         "Nome": "Off-balance",
@@ -1817,7 +1819,7 @@
       },
       "atordoado": {
         "Nome": "Stunned",
-        "Descricao": "Conscious, but unable to act; the GM may allow instinctive or free actions."
+        "Descricao": "Cannot take actions."
       },
       "imovel": {
         "Nome": "Immobile",
@@ -1846,6 +1848,94 @@
       "confuso": {
         "Nome": "Confused",
         "Descricao": "Roll 1d6 at the start of each round. 1: stands still, muttering. 2: spends the action helping an enemy or hindering an ally. 3: drops a held, worn or carried item. 4: moves in a random direction. 5: attacks a random nearby being, or oneself. 6: the condition ends and acts normally."
+      },
+      "alquebrado": {
+        "Nome": "Broken",
+        "Descricao": "Every DP loss (emotional damage, ability cost or other) takes 1 extra DP."
+      },
+      "cego": {
+        "Nome": "Blind",
+        "Descricao": "−2 steps on attacks, Acrobatics, Athletics and Perception; the GM may apply it to other sight-based tests."
+      },
+      "debilitadoFisico": {
+        "Nome": "Crippled (Body)",
+        "Descricao": "Body drops two steps."
+      },
+      "debilitadoMente": {
+        "Nome": "Crippled (Mind)",
+        "Descricao": "Mind drops two steps."
+      },
+      "debilitadoEmocao": {
+        "Nome": "Crippled (Emotion)",
+        "Descricao": "Emotion drops two steps."
+      },
+      "distraido": {
+        "Nome": "Distracted",
+        "Descricao": "Cannot take actions and takes −2 steps on Perception. Ends with a hostile action against you, if the distraction leaves sight or if someone spends an action to shake you."
+      },
+      "doente": {
+        "Nome": "Sick",
+        "Descricao": "The effect depends on the disease."
+      },
+      "dominado": {
+        "Nome": "Dominated",
+        "Descricao": "No will of your own: the source of the condition decides your actions."
+      },
+      "enfraquecidoFisico": {
+        "Nome": "Weakened (Body)",
+        "Descricao": "Body drops one step. If weakened again, becomes crippled."
+      },
+      "enfraquecidoMente": {
+        "Nome": "Weakened (Mind)",
+        "Descricao": "Mind drops one step. If weakened again, becomes crippled."
+      },
+      "enfraquecidoEmocao": {
+        "Nome": "Weakened (Emotion)",
+        "Descricao": "Emotion drops one step. If weakened again, becomes crippled."
+      },
+      "envenenado": {
+        "Nome": "Poisoned",
+        "Descricao": "The effect depends on the poison."
+      },
+      "exausto": {
+        "Nome": "Exhausted",
+        "Descricao": "Body drops two steps and breath dice go to 0 (adjust by hand). If fatigued or exhausted again, falls unconscious."
+      },
+      "fatigado": {
+        "Nome": "Fatigued",
+        "Descricao": "Body drops one step and you lose 2 breath dice (adjust by hand). If fatigued again, becomes exhausted."
+      },
+      "fustigado": {
+        "Nome": "Afflicted",
+        "Descricao": "Recurring damage (poison, fire, acid): at the end of each round, takes 1d6 damage, or what the source defines."
+      },
+      "indefeso": {
+        "Nome": "Helpless",
+        "Descricao": "Attacks against you get +d10."
+      },
+      "influenciado": {
+        "Nome": "Influenced",
+        "Descricao": "Sees the words and actions of the source favorably; your disposition towards it improves two categories."
+      },
+      "invisivel": {
+        "Nome": "Invisible",
+        "Descricao": "Whoever attacks or tries to perceive you takes −2 steps."
+      },
+      "lento": {
+        "Nome": "Slowed",
+        "Descricao": "−2 steps on Acrobatics, Athletics and Fighting."
+      },
+      "ofuscado": {
+        "Nome": "Dazzled",
+        "Descricao": "−1 step on attacks and Perception."
+      },
+      "paralisado": {
+        "Nome": "Paralyzed",
+        "Descricao": "Helpless and can only take purely mental actions."
+      },
+      "surdo": {
+        "Nome": "Deaf",
+        "Descricao": "−2 steps on Perception."
       }
     },
     "Notas": {

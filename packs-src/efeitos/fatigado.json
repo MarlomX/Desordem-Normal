@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeitoeteR4Ewy",
+  "_key": "!items!dnEfeitoeteR4Ewy",
+  "name": "Fatigado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "O Físico cai um passo e você perde 2 dados de fôlego (ajuste à mão). Se ficar fatigado de novo, fica exausto.",
+    "duracao": "cena",
+    "chave": "cond:fatigado",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "atributo",
+          "atributo": "fisico",
+          "pericia": "",
+          "passos": -1,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

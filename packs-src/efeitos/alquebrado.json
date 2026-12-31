@@ -1,0 +1,28 @@
+{
+  "_id": "dnEfeitoeurA5Z4V",
+  "_key": "!items!dnEfeitoeurA5Z4V",
+  "name": "Alquebrado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Toda perda de PD (dano emocional, custo de habilidade ou outra) tira 1 PD a mais.",
+    "duracao": "cena",
+    "chave": "cond:alquebrado",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "perdaPDExtra",
+        "params": {
+          "extra": 1
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

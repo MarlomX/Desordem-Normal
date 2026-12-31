@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitoysCVfzCO",
+  "_key": "!items!dnEfeitoysCVfzCO",
+  "name": "Invisível",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Quem ataca você ou tenta percebê-lo sofre −2 passos.",
+    "duracao": "cena",
+    "chave": "cond:invisivel",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 2200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

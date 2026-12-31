@@ -32,7 +32,7 @@ const FOLDERS = [
     kind: 'cond',
     name: 'Condições de combate',
     img: 'icons/svg/falling.svg',
-    entries: COMBAT_CONDITIONS,
+    entries: COMBAT_CONDITIONS.filter((e) => !e.legacy),
   },
   {
     kind: 'lesao',

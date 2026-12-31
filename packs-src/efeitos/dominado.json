@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitoQfJJeEcH",
+  "_key": "!items!dnEfeitoQfJJeEcH",
+  "name": "Dominado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "Sem vontade própria: quem causou a condição decide as suas ações.",
+    "duracao": "cena",
+    "chave": "cond:dominado",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

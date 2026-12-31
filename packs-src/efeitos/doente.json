@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitoU5CwNmK9",
+  "_key": "!items!dnEfeitoU5CwNmK9",
+  "name": "Doente",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "O efeito depende da doença.",
+    "duracao": "cena",
+    "chave": "cond:doente",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

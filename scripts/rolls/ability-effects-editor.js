@@ -203,6 +203,7 @@ export function effectSupported(effect, itemType = 'habilidade') {
     case 'passo':
     case 'modificador':
     case 'danoEmocionalExtra':
+    case 'perdaPDExtra':
     case 'reducaoMaximo':
       return true;
     case 'ganharRecurso':
@@ -343,6 +344,8 @@ export function describeEffect(effect, { t, skill, itemType = 'habilidade' }) {
       });
     case 'danoEmocionalExtra':
       return t(key('danoEmocionalExtra'), { extra: p.extra });
+    case 'perdaPDExtra':
+      return t(key('perdaPDExtra'), { extra: p.extra });
     case 'reducaoMaximo':
       return t(key('reducaoMaximo'), {
         reducao: p.reducao,

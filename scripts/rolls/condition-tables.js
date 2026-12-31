@@ -30,27 +30,69 @@ export const TABLE_KINDS = Object.freeze({
 /** Passo simples para os efeitos prontos (`pericias` = dado de qualquer perícia). */
 const step = (params) => ({ tipo: 'passo', params: { passos: -1, teste: 'qualquer', ...params } });
 
+/** Passos nos ataques e nas perícias citadas. */
+const steps = (passos, { ataque = false, pericias = [] } = {}) => [
+  ...(ataque ? [step({ alvo: 'pericias', teste: 'ataque', passos })] : []),
+  ...pericias.map((pericia) => step({ alvo: 'pericia', pericia, passos })),
+];
+
+/** As três formas de uma condição de atributo (Físico, Mente, Emoção). */
+const byAttribute = (prefix, passos) =>
+  ['fisico', 'mente', 'emocao'].map((atributo) => ({
+    key: `${prefix}${atributo[0].toUpperCase()}${atributo.slice(1)}`,
+    efeitos: [step({ alvo: 'atributo', atributo, passos })],
+  }));
+
 /**
- * Condições de combate do compêndio «Efeitos básicos» (v0.22.3), com chave `cond:<chave>`. Só as
- * que mudam os testes da própria pessoa têm passos; as outras (que afetam ações ou quem ataca)
- * são só descrição, para o mestre resolver. Duração: até remover.
+ * Condições do compêndio «Efeitos básicos», com chave `cond:<chave>` (lista do playtest Gamma,
+ * v0.31.2). As que mudam os testes da própria pessoa têm efeitos; as outras (que afetam ações ou
+ * quem ataca) são só descrição. Duração: até o fim da cena, salvo `duracao`.
+ * `legacy`: saíram do compêndio, mas a chave continua aqui para as fichas antigas.
  */
 export const COMBAT_CONDITIONS = Object.freeze([
-  // −1 passo nos testes de Físico (ataques contra quem está caído: descrição)
-  { key: 'caido', efeitos: [step({ alvo: 'atributo', atributo: 'fisico' })] },
-  // −1 passo no dado da perícia nos ataques
-  { key: 'agarrado', efeitos: [step({ alvo: 'pericias', teste: 'ataque' })] },
-  // −1 passo no dado da perícia no próximo teste (a pessoa remove depois de usar)
-  { key: 'desequilibrado', efeitos: [step({ alvo: 'pericias' })] },
+  { key: 'agarrado', efeitos: steps(-1, { ataque: true }) },
+  // +1 em cada perda de PD (dano, custo de habilidade e outras perdas)
+  { key: 'alquebrado', efeitos: [{ tipo: 'perdaPDExtra', params: { extra: 1 } }] },
   { key: 'atordoado', efeitos: [] },
-  { key: 'imovel', efeitos: [] },
-  { key: 'sobrecarregado', efeitos: [] },
-  { key: 'coberturaLeve', efeitos: [] },
-  { key: 'coberturaTotal', efeitos: [] },
-  { key: 'ocultacaoLeve', efeitos: [] },
-  { key: 'ocultacaoTotal', efeitos: [] },
-  // Condição mental (Gamma): o mestre rola o d6 no começo de cada rodada; sai no fim da cena
-  { key: 'confuso', efeitos: [], duracao: 'cena' },
+  // −1 passo nos ataques corpo a corpo (quem ataca o caído: descrição)
+  { key: 'caido', efeitos: [step({ alvo: 'pericias', teste: 'ataqueCorpo' })] },
+  {
+    key: 'cego',
+    efeitos: steps(-2, { ataque: true, pericias: ['acrobacia', 'atletismo', 'percepcao'] }),
+  },
+  // O mestre rola o d6 no começo de cada rodada
+  { key: 'confuso', efeitos: [] },
+  ...byAttribute('debilitado', -2),
+  { key: 'distraido', efeitos: steps(-2, { pericias: ['percepcao'] }) },
+  { key: 'doente', efeitos: [] },
+  { key: 'dominado', efeitos: [] },
+  ...byAttribute('enfraquecido', -1),
+  { key: 'envenenado', efeitos: [] },
+  // Os dados de fôlego de fatigado e exausto são ajustados à mão, na perseguição
+  { key: 'exausto', efeitos: [step({ alvo: 'atributo', atributo: 'fisico', passos: -2 })] },
+  { key: 'fatigado', efeitos: [step({ alvo: 'atributo', atributo: 'fisico' })] },
+  { key: 'fustigado', efeitos: [] },
+  { key: 'indefeso', efeitos: [] },
+  { key: 'influenciado', efeitos: [] },
+  { key: 'invisivel', efeitos: [] },
+  { key: 'lento', efeitos: steps(-2, { pericias: ['acrobacia', 'atletismo', 'luta'] }) },
+  { key: 'ofuscado', efeitos: steps(-1, { ataque: true, pericias: ['percepcao'] }) },
+  { key: 'paralisado', efeitos: [] },
+  { key: 'surdo', efeitos: steps(-2, { pericias: ['percepcao'] }) },
+  // Posição no combate: ficam até alguém remover
+  { key: 'coberturaLeve', efeitos: [], duracao: 'manual' },
+  { key: 'coberturaTotal', efeitos: [], duracao: 'manual' },
+  { key: 'ocultacaoLeve', efeitos: [], duracao: 'manual' },
+  { key: 'ocultacaoTotal', efeitos: [], duracao: 'manual' },
+  // Fora do Gamma
+  {
+    key: 'desequilibrado',
+    efeitos: [step({ alvo: 'pericias' })],
+    duracao: 'manual',
+    legacy: true,
+  },
+  { key: 'imovel', efeitos: [], duracao: 'manual', legacy: true },
+  { key: 'sobrecarregado', efeitos: [], duracao: 'manual', legacy: true },
 ]);
 
 /** Efeitos de falha crítica que ficam na ficha (−1 passo num atributo até o fim da cena). */
@@ -159,9 +201,9 @@ export function presetEntries(kind, entry) {
   return raw.map((e, i) => normalizeEffect({ ...e, id: `m${i}` }));
 }
 
-/** Duração da cópia de um efeito pronto: lesões e traumas permanentes, condições até remover. */
+/** Duração da cópia de um efeito pronto: lesões e traumas permanentes, condições até o fim da cena (cobertura e ocultação: até remover). */
 export function presetDuration(kind, entry) {
-  if (kind === 'cond') return entry.duracao ?? 'manual';
+  if (kind === 'cond') return entry.duracao ?? 'cena';
   if (kind === 'falha') return 'cena';
   return entry.kind === 'temporary' ? 'cena' : 'permanente';
 }

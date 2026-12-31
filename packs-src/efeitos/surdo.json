@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeitogCfV4zq2",
+  "_key": "!items!dnEfeitogCfV4zq2",
+  "name": "Surdo",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "−2 passos em Percepção.",
+    "duracao": "cena",
+    "chave": "cond:surdo",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "percepcao",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 2600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

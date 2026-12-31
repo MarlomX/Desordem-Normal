@@ -121,7 +121,13 @@ export const ITEM_EFFECT_TYPES = Object.freeze({
     'municao',
   ]),
   // Efeito da aba Condição (lista `system.efeitos` do ator): por enquanto, só passos
-  efeito: Object.freeze(['passo', 'modificador', 'danoEmocionalExtra', 'reducaoMaximo']),
+  efeito: Object.freeze([
+    'passo',
+    'modificador',
+    'danoEmocionalExtra',
+    'perdaPDExtra',
+    'reducaoMaximo',
+  ]),
 });
 
 /**

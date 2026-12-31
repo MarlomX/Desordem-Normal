@@ -14,6 +14,7 @@ import {
   SNEAK_SKILLS,
   addCostBags,
   costShortfall,
+  withPdExtra,
   emptyCostBag,
 } from './ability-effects.js';
 
@@ -110,6 +111,7 @@ export function resolveWithValues(plan, values) {
  * @param {string[]} active Opções marcadas (ids dos efeitos `dadoExtra`, 'naoLetal', 'defesa').
  * @param {Object} context
  * @param {number} context.pd PD disponíveis (já descontado o custo do pavor).
+ * @param {number} [context.pdExtra] PD a mais em cada gasto (alquebrado).
  * @param {number} [context.pv] PV disponíveis.
  * @param {Object<string, number>} [context.recursos] Recursos das habilidades (ímpeto...).
  * @param {object[]} [context.diceOptions] Dados extras do ator (`dialogDiceOptions`); sem isso,
@@ -123,7 +125,7 @@ export function resolveWithValues(plan, values) {
  */
 export function activeBoosts(
   active,
-  { pd, pv = 0, recursos, diceOptions, allowNonLethal = false, allowDefense = false },
+  { pd, pdExtra = 0, pv = 0, recursos, diceOptions, allowNonLethal = false, allowDefense = false },
 ) {
   const wallet = { pd, pv, recursos: recursos ?? {} };
   const extraDice = [];
@@ -137,10 +139,12 @@ export function activeBoosts(
     // Opção apagada por um motivo próprio (o companheiro ferido) não entra, mesmo marcada
     if (option.unavailable) continue;
     // Cada opção confere o saldo inteiro (como a janela pré-teste)
-    if (costShortfall(option.cost, wallet).length) continue;
+    // Alquebrado: cada opção que gasta PD paga o extra
+    const cost = withPdExtra(option.cost, pdExtra);
+    if (costShortfall(cost, wallet).length) continue;
     if (option.companion) companionAt = extraDice.length;
     extraDice.push(option.die);
-    total = addCostBags(total, option.cost);
+    total = addCostBags(total, cost);
     used.push(option.key);
   }
   // Dano não letal (só no teste de lesão): +1d6, sem custo

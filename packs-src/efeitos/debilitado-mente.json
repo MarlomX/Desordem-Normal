@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeito7cl3CvcZ",
+  "_key": "!items!dnEfeito7cl3CvcZ",
+  "name": "Debilitado (Mente)",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "A Mente cai dois passos.",
+    "duracao": "cena",
+    "chave": "cond:debilitadoMente",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "atributo",
+          "atributo": "mente",
+          "pericia": "",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

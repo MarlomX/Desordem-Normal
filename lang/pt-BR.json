@@ -1581,7 +1581,8 @@
         "passo": "Passo",
         "modificador": "Modificador",
         "danoEmocionalExtra": "Dano emocional a mais",
-        "reducaoMaximo": "Redução do máximo"
+        "reducaoMaximo": "Redução do máximo",
+        "perdaPDExtra": "Perda de PD a mais"
       },
       "Campos": {
         "chave": "Chave",
@@ -1713,7 +1714,8 @@
         "reducaoMaximo": "−{reducao} no {recurso} máximo",
         "DePericia": "de {pericia}",
         "ComAtributo": "com {atributo}",
-        "QualquerAtributo": "qualquer atributo"
+        "QualquerAtributo": "qualquer atributo",
+        "perdaPDExtra": "+{extra} PD em cada perda de PD"
       },
       "Botao": {
         "passoCena": "Passo na cena{custo}",
@@ -1805,11 +1807,11 @@
     "Condicoes": {
       "caido": {
         "Nome": "Caído",
-        "Descricao": "−1 passo nos testes de Físico. Ataques corpo a corpo contra você ganham +1 passo; ataques à distância contra você têm DT +3."
+        "Descricao": "−1 passo nos ataques corpo a corpo (e em outros testes que o mestre achar prejudicados). Ataques corpo a corpo contra você ganham +1 passo."
       },
       "agarrado": {
         "Nome": "Agarrado",
-        "Descricao": "Fica imóvel e com −1 passo nos ataques; só ataca com golpes desarmados, armas naturais ou armas pequenas. Para se soltar: gaste a ação e vença um teste de manobra oposto."
+        "Descricao": "Não pode se movimentar, sofre −1 passo nos ataques e só ataca desarmado ou com armas pequenas."
       },
       "desequilibrado": {
         "Nome": "Desequilibrado",
@@ -1817,7 +1819,7 @@
       },
       "atordoado": {
         "Nome": "Atordoado",
-        "Descricao": "Consciente, mas não pode agir; o mestre pode permitir ações instintivas ou livres."
+        "Descricao": "Não pode fazer ações."
       },
       "imovel": {
         "Nome": "Imóvel",
@@ -1846,6 +1848,94 @@
       "confuso": {
         "Nome": "Confuso",
         "Descricao": "Role 1d6 no começo de cada rodada. 1: fica parado, murmurando. 2: gasta a ação ajudando um inimigo ou atrapalhando um aliado. 3: larga um item que segura, veste ou carrega. 4: anda em uma direção ao acaso. 5: ataca um ser próximo escolhido ao acaso, ou a si mesmo. 6: a condição acaba e age normalmente."
+      },
+      "alquebrado": {
+        "Nome": "Alquebrado",
+        "Descricao": "Toda perda de PD (dano emocional, custo de habilidade ou outra) tira 1 PD a mais."
+      },
+      "cego": {
+        "Nome": "Cego",
+        "Descricao": "−2 passos em ataques, Acrobacia, Atletismo e Percepção; o mestre pode aplicar o mesmo a outros testes que dependam de visão."
+      },
+      "debilitadoFisico": {
+        "Nome": "Debilitado (Físico)",
+        "Descricao": "O Físico cai dois passos."
+      },
+      "debilitadoMente": {
+        "Nome": "Debilitado (Mente)",
+        "Descricao": "A Mente cai dois passos."
+      },
+      "debilitadoEmocao": {
+        "Nome": "Debilitado (Emoção)",
+        "Descricao": "A Emoção cai dois passos."
+      },
+      "distraido": {
+        "Nome": "Distraído",
+        "Descricao": "Não pode fazer ações e sofre −2 passos em Percepção. Acaba com uma ação hostil contra você, se a distração sumir de vista ou se alguém gastar uma ação para sacudir você."
+      },
+      "doente": {
+        "Nome": "Doente",
+        "Descricao": "O efeito depende da doença."
+      },
+      "dominado": {
+        "Nome": "Dominado",
+        "Descricao": "Sem vontade própria: quem causou a condição decide as suas ações."
+      },
+      "enfraquecidoFisico": {
+        "Nome": "Enfraquecido (Físico)",
+        "Descricao": "O Físico cai um passo. Se for enfraquecido de novo, fica debilitado."
+      },
+      "enfraquecidoMente": {
+        "Nome": "Enfraquecido (Mente)",
+        "Descricao": "A Mente cai um passo. Se for enfraquecida de novo, fica debilitada."
+      },
+      "enfraquecidoEmocao": {
+        "Nome": "Enfraquecido (Emoção)",
+        "Descricao": "A Emoção cai um passo. Se for enfraquecida de novo, fica debilitada."
+      },
+      "envenenado": {
+        "Nome": "Envenenado",
+        "Descricao": "O efeito depende do veneno."
+      },
+      "exausto": {
+        "Nome": "Exausto",
+        "Descricao": "O Físico cai dois passos e os dados de fôlego vão a 0 (ajuste à mão). Se ficar fatigado ou exausto de novo, fica inconsciente."
+      },
+      "fatigado": {
+        "Nome": "Fatigado",
+        "Descricao": "O Físico cai um passo e você perde 2 dados de fôlego (ajuste à mão). Se ficar fatigado de novo, fica exausto."
+      },
+      "fustigado": {
+        "Nome": "Fustigado",
+        "Descricao": "Dano que se repete (veneno, fogo, ácido): no fim de cada rodada, sofre 1d6 de dano, ou o que a fonte definir."
+      },
+      "indefeso": {
+        "Nome": "Indefeso",
+        "Descricao": "Ataques contra você recebem +d10."
+      },
+      "influenciado": {
+        "Nome": "Influenciado",
+        "Descricao": "Vê com bons olhos o que a fonte da condição diz e faz; a sua disposição com ela melhora duas categorias."
+      },
+      "invisivel": {
+        "Nome": "Invisível",
+        "Descricao": "Quem ataca você ou tenta percebê-lo sofre −2 passos."
+      },
+      "lento": {
+        "Nome": "Lento",
+        "Descricao": "−2 passos em Acrobacia, Atletismo e Luta."
+      },
+      "ofuscado": {
+        "Nome": "Ofuscado",
+        "Descricao": "−1 passo nos ataques e em Percepção."
+      },
+      "paralisado": {
+        "Nome": "Paralisado",
+        "Descricao": "Fica indefeso e só pode fazer ações puramente mentais."
+      },
+      "surdo": {
+        "Nome": "Surdo",
+        "Descricao": "−2 passos em Percepção."
       }
     },
     "Notas": {

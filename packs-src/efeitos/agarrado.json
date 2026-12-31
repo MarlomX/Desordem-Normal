@@ -5,8 +5,8 @@
   "type": "efeito",
   "img": "icons/svg/falling.svg",
   "system": {
-    "descricao": "Fica imóvel e com −1 passo nos ataques; só ataca com golpes desarmados, armas naturais ou armas pequenas. Para se soltar: gaste a ação e vença um teste de manobra oposto.",
-    "duracao": "manual",
+    "descricao": "Não pode se movimentar, sofre −1 passo nos ataques e só ataca desarmado ou com armas pequenas.",
+    "duracao": "cena",
     "chave": "cond:agarrado",
     "efeitos": [
       {
@@ -24,7 +24,7 @@
   },
   "effects": [],
   "folder": "dnPastaEfeito001",
-  "sort": 200000,
+  "sort": 100000,
   "ownership": {
     "default": 0
   },

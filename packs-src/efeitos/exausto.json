@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeito87j6nrt4",
+  "_key": "!items!dnEfeito87j6nrt4",
+  "name": "Exausto",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "O Físico cai dois passos e os dados de fôlego vão a 0 (ajuste à mão). Se ficar fatigado ou exausto de novo, fica inconsciente.",
+    "duracao": "cena",
+    "chave": "cond:exausto",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "atributo",
+          "atributo": "fisico",
+          "pericia": "",
+          "passos": -2,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

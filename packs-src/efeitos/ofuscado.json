@@ -1,0 +1,43 @@
+{
+  "_id": "dnEfeitoKzi4Anfh",
+  "_key": "!items!dnEfeitoKzi4Anfh",
+  "name": "Ofuscado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "−1 passo nos ataques e em Percepção.",
+    "duracao": "cena",
+    "chave": "cond:ofuscado",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericias",
+          "atributo": "todos",
+          "pericia": "",
+          "passos": -1,
+          "teste": "ataque"
+        }
+      },
+      {
+        "id": "m1",
+        "tipo": "passo",
+        "params": {
+          "alvo": "pericia",
+          "atributo": "todos",
+          "pericia": "percepcao",
+          "passos": -1,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 2400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

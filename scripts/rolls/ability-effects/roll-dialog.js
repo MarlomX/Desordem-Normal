@@ -30,6 +30,16 @@ export function costBag(cost) {
   return bag;
 }
 
+/**
+ * O saco com o PD a mais do alquebrado: só muda quem já gasta PD. Cada uso que gasta PD paga o
+ * extra uma vez.
+ * @param {CostBag} bag
+ * @param {number} [extra=0]
+ */
+export function withPdExtra(bag, extra = 0) {
+  return bag.pd > 0 && extra > 0 ? { ...bag, pd: bag.pd + extra } : bag;
+}
+
 /** Soma de dois sacos de custo. */
 export function addCostBags(a, b) {
   const recursos = { ...a.recursos };
@@ -46,7 +56,8 @@ export function addCostBags(a, b) {
  * @param {{pd: number, pv: number, recursos: Object<string, number>}} wallet Valores atuais.
  * @returns {Object<string, number>}
  */
-export function bagUpdates(bag, wallet) {
+export function bagUpdates(cost, wallet) {
+  const bag = withPdExtra(cost, wallet.pdExtra);
   const updates = {};
   if (bag.pd) updates['system.pd.value'] = Math.max(0, (wallet.pd ?? 0) - bag.pd);
   if (bag.pv) updates['system.pv.value'] = Math.max(0, (wallet.pv ?? 0) - bag.pv);
@@ -63,7 +74,8 @@ export function bagUpdates(bag, wallet) {
  * @param {CostBag} bag
  * @param {{pd: number, pv: number, recursos: Object<string, number>}} wallet
  */
-export function costShortfall(bag, wallet) {
+export function costShortfall(cost, wallet) {
+  const bag = withPdExtra(cost, wallet.pdExtra);
   const missing = [];
   if (bag.pd > (wallet.pd ?? 0)) missing.push('pd');
   if (bag.pv > (wallet.pv ?? 0)) missing.push('pv');

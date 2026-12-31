@@ -144,7 +144,7 @@ test('compêndio de efeitos: as fontes gravadas são as que o código monta', as
   }
 });
 
-test('compêndio de efeitos: 29 efeitos em 5 pastas, ids, nomes e chaves únicos', () => {
+test('compêndio de efeitos: 48 efeitos em 5 pastas, ids, nomes e chaves únicos', () => {
   assert.deepEqual(effectFolders.map(({ doc }) => doc.name).sort(), [
     'Condições de combate',
     'Falha crítica',
@@ -152,7 +152,7 @@ test('compêndio de efeitos: 29 efeitos em 5 pastas, ids, nomes e chaves únicos
     'Saúde',
     'Traumas',
   ]);
-  assert.equal(effectItems.length, 29);
+  assert.equal(effectItems.length, 48);
   const folderIds = new Set(effectFolders.map(({ doc }) => doc._id));
   for (const key of ['_id', 'name']) {
     assert.equal(new Set(effectItems.map(({ doc }) => doc[key])).size, effectItems.length, key);
@@ -183,7 +183,7 @@ test('compêndio de efeitos: cada pasta com o seu grupo de efeitos', () => {
     const name = folderName.get(doc.folder);
     (byFolder[name] ??= []).push(doc.system.chave.split(':')[0]);
   }
-  assert.equal(byFolder['Condições de combate'].length, 11);
+  assert.equal(byFolder['Condições de combate'].length, 30);
   assert.deepEqual(byFolder['Saúde'], ['lesao']);
   assert.equal(byFolder['Lesões'].length, 9);
   assert.equal(byFolder['Traumas'].length, 5);

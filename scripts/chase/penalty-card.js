@@ -24,6 +24,7 @@ import {
 import { postMessage, render } from '../rolls/chat.js';
 import { findStealth } from '../stealth/store.js';
 import { findChase } from './store.js';
+import { pdLossExtra } from '../rolls/effects.js';
 import { t } from '../shared/i18n.js';
 import { SOCKET, hasActiveGM } from '../shared/socket.js';
 import { createLock } from '../shared/lock.js';
@@ -202,7 +203,12 @@ export async function applyPenalty(message, combatantId, userId) {
 
   await inFlight.run(`${message.id}:${combatantId}`, async () => {
     // Usa o PV (ou PD) de agora, que pode ter mudado desde a mensagem
-    const result = applyPenaltyTo(flag, combatantId, actor.system[flag.tipo].value);
+    const result = applyPenaltyTo(
+      flag,
+      combatantId,
+      actor.system[flag.tipo].value,
+      pdLossExtra(actor.system.efeitos),
+    );
     if (!result) return;
     // Marca primeiro na mensagem (evita descontar duas vezes); se o desconto falhar, desfaz a marca
     await message.update({ [FLAG]: result.flag });

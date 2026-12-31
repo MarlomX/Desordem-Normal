@@ -5,6 +5,7 @@
  * Uma ameaça não tem PD, pavor, relações, lesões nem traumas: tem PV, redução de dano (RD) e
  * elementos. As funções daqui deixam o caminho comum dos testes funcionar com qualquer ator.
  */
+import { pdLossExtra } from './effects.js';
 import { ELEMENTOS } from '../config.js';
 
 /** Tipos de ator que são ameaças (a primeira é a criatura). */
@@ -36,7 +37,10 @@ const count = (value) => (Number.isInteger(value) && value > 0 ? value : 0);
  * @returns {{pd: number, impeto: number, analise: number, fearDie: number}}
  */
 export function testResources(system) {
+  const pdExtra = pdLossExtra(system?.efeitos);
   return {
+    // Alquebrado: PD a mais em cada gasto (só aparece quando há)
+    ...(pdExtra ? { pdExtra } : {}),
     pd: count(system?.pd?.value),
     impeto: count(system?.recursosHab?.impeto),
     analise: count(system?.recursosHab?.analise),

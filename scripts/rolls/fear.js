@@ -51,6 +51,7 @@ export function resolveFearOptions({
   control = false,
   embrace = false,
   pd = Infinity,
+  pdExtra = 0,
 } = {}) {
   if (!fearDie || ignore) return { fearDie: null, bonusDie: null, pdCost: 0 };
 
@@ -58,9 +59,9 @@ export function resolveFearOptions({
   let pdCost = 0;
   if (control && die > FEAR_MIN_DIE) {
     die = fearStepShift(die, -1);
-    pdCost += CONTROL_FEAR_COST;
+    pdCost += CONTROL_FEAR_COST + pdExtra;
   }
-  if (embrace) pdCost += EMBRACE_FEAR_COST;
+  if (embrace) pdCost += EMBRACE_FEAR_COST + pdExtra;
   if (pdCost > pd) throw new RangeError(`PD insuficientes: custo ${pdCost}, disponíveis ${pd}`);
 
   return embrace

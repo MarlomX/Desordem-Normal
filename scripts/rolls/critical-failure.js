@@ -5,6 +5,7 @@
  * numa tabela de efeitos. Os textos ficam no arquivo de idioma (DESORDEM.FalhaCritica.<key>).
  * Não vale para o teste de lesão (falha crítica mata) nem para o de trauma.
  */
+import { pdLossExtra } from './effects.js';
 import { newStepEffect } from './effects.js';
 
 export const DISASTER_DIE = 8;
@@ -78,7 +79,8 @@ export function applyDisaster(state, entry, { amount = 0, effect } = {}) {
     if (amount > 0 && next.pv === 0) next.reachedZero = 'pv';
   }
   if (entry.kind === 'pd') {
-    next.pd = Math.max(0, state.pd - amount);
+    // Alquebrado: perde 1 PD a mais
+    next.pd = Math.max(0, state.pd - (amount > 0 ? amount + pdLossExtra(state.efeitos) : 0));
     if (amount > 0 && next.pd === 0) next.reachedZero = 'pd';
   }
   return next;

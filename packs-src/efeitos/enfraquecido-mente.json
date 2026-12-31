@@ -1,20 +1,20 @@
 {
-  "_id": "dnEfeitohdnBcv8t",
-  "_key": "!items!dnEfeitohdnBcv8t",
-  "name": "Desequilibrado",
+  "_id": "dnEfeitoJiXAqhkb",
+  "_key": "!items!dnEfeitoJiXAqhkb",
+  "name": "Enfraquecido (Mente)",
   "type": "efeito",
   "img": "icons/svg/falling.svg",
   "system": {
-    "descricao": "−1 passo no próximo teste (até o fim da próxima rodada). Remova o efeito depois desse teste.",
-    "duracao": "manual",
-    "chave": "cond:desequilibrado",
+    "descricao": "A Mente cai um passo. Se for enfraquecida de novo, fica debilitada.",
+    "duracao": "cena",
+    "chave": "cond:enfraquecidoMente",
     "efeitos": [
       {
         "id": "m0",
         "tipo": "passo",
         "params": {
-          "alvo": "pericias",
-          "atributo": "todos",
+          "alvo": "atributo",
+          "atributo": "mente",
           "pericia": "",
           "passos": -1,
           "teste": "qualquer"
@@ -24,7 +24,7 @@
   },
   "effects": [],
   "folder": "dnPastaEfeito001",
-  "sort": 300000,
+  "sort": 1400000,
   "ownership": {
     "default": 0
   },

@@ -639,11 +639,14 @@ export const penaltyApplied = (flag, combatantId) =>
  * @param {object} flag Registro da penalidade.
  * @param {string} combatantId
  * @param {number} current Valor atual do recurso (PV ou PD) do personagem.
+ * @param {number} [pdExtra] PD a mais em cada perda (alquebrado).
  * @returns {{flag: object, next: number, applied: number, reachedZero: boolean}|null}
  */
-export function applyPenaltyTo(flag, combatantId, current) {
+export function applyPenaltyTo(flag, combatantId, current, pdExtra = 0) {
   if (penaltyApplied(flag, combatantId)) return null;
-  const next = Math.max(0, current - flag.valor);
+  // Alquebrado: perder PD custa 1 a mais (PV não muda)
+  const extra = flag.tipo === 'pd' && flag.valor > 0 ? pdExtra : 0;
+  const next = Math.max(0, current - flag.valor - extra);
   const applied = current - next;
   const reachedZero = flag.valor > 0 && next === 0;
   return {

@@ -1,0 +1,20 @@
+{
+  "_id": "dnEfeitoqwqtc3Ga",
+  "_key": "!items!dnEfeitoqwqtc3Ga",
+  "name": "Envenenado",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "O efeito depende do veneno.",
+    "duracao": "cena",
+    "chave": "cond:envenenado",
+    "efeitos": []
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}

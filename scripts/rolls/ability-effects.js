@@ -74,6 +74,7 @@ export {
   addCostBags,
   bagUpdates,
   costShortfall,
+  withPdExtra,
   companionOption,
   companionHurt,
   dialogDiceOptions,

@@ -1,0 +1,32 @@
+{
+  "_id": "dnEfeito1TCRBfDl",
+  "_key": "!items!dnEfeito1TCRBfDl",
+  "name": "Enfraquecido (Emoção)",
+  "type": "efeito",
+  "img": "icons/svg/falling.svg",
+  "system": {
+    "descricao": "A Emoção cai um passo. Se for enfraquecida de novo, fica debilitada.",
+    "duracao": "cena",
+    "chave": "cond:enfraquecidoEmocao",
+    "efeitos": [
+      {
+        "id": "m0",
+        "tipo": "passo",
+        "params": {
+          "alvo": "atributo",
+          "atributo": "emocao",
+          "pericia": "",
+          "passos": -1,
+          "teste": "qualquer"
+        }
+      }
+    ]
+  },
+  "effects": [],
+  "folder": "dnPastaEfeito001",
+  "sort": 1500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {}
+}
